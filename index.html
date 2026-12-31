@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>學測最重要單字書｜全系列總目錄 EP.01–EP.40</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --desk: #EAE5DC; --paper: #FFFFFF; --wine: #7A1C24;
+      --ink: #222222; --muted: #5C5852; --cream: #F4EFE6; --line: #E0D8CC;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--desk); color: var(--ink); font-family: "Noto Sans TC", sans-serif; line-height: 1.6; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(6px); border-bottom: 1px solid var(--line);
+      padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 10px;
+      align-items: center; justify-content: space-between;
+    }
+    .brand { font-family: "Noto Serif TC", serif; font-weight: 700; color: var(--wine); font-size: 1.05rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .search-input { padding: 7px 12px; border: 1px solid var(--line); background: var(--paper); min-width: 220px; }
+    .btn { padding: 7px 12px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 0.88rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+    .btn.active, .btn-wine { background: var(--wine); border-color: var(--wine); color: #fff; }
+    .wrap { max-width: 1120px; margin: 28px auto 56px; padding: 0 18px; }
+    .hero { background: var(--paper); border: 1px solid var(--line); padding: 28px 32px; margin-bottom: 20px; }
+    .eyebrow { color: var(--wine); font-size: 0.82rem; letter-spacing: 0.14em; font-weight: 700; }
+    h1 { margin: 6px 0 10px; font-family: "Noto Serif TC", serif; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 18px; }
+    .stat-box { background: var(--cream); border: 1px solid var(--line); padding: 12px 14px; }
+    .stat-val { font-family: "Noto Serif TC", serif; font-size: 1.35rem; font-weight: 700; color: var(--wine); }
+    .progress-track { height: 8px; background: var(--cream); border: 1px solid var(--line); margin-top: 14px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--wine); transition: width 0.25s ease; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+    .card { background: var(--paper); border: 1px solid var(--line); padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .card.done { border-top: 3px solid var(--wine); }
+    .card-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); }
+    .ep-tag { color: var(--wine); font-weight: 700; }
+    .card-title { margin: 4px 0; font-family: "Noto Serif TC", serif; font-size: 1.15rem; }
+    .card-words { font-size: 0.88rem; color: var(--muted); }
+    .card-actions { display: flex; gap: 8px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 10px; }
+    .open-link { text-decoration: none; background: var(--wine); color: #fff; padding: 6px 12px; font-size: 0.88rem; }
+    .check-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; cursor: pointer; }
+    @media print { .no-print { display: none !important; } body { background: #fff; } }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">EVAN 英文｜學測核心地雷字總目錄</div>
+    <div class="controls">
+      <input id="searchInput" class="search-input" type="search" placeholder="搜尋集數、字母、字號或單字..." />
+      <a class="btn btn-wine" href="quiz-all.html">EP.01–40 總測驗</a>
+      <button id="resetBtn" class="btn" type="button">重設進度</button>
+      <button class="btn" type="button" onclick="window.print()">列印／存 PDF</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">ROUND 1–5 · COMPLETE INDEX</div>
+      <h1>學測最重要單字書（EP.01–EP.40）</h1>
+      <p style="margin:0;color:var(--muted);">極簡紙本雜誌美學 × IPA 音標 × Web Speech API 發音 × 第 13 頁地雷排查測驗 × 本機進度記憶。</p>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" id="epStat">0 / 39</div><div>已完成卡片</div></div>
+        <div class="stat-box"><div class="stat-val" id="wordStat">0 / 880</div><div>已累積字數</div></div>
+        <div class="stat-box"><div class="stat-val" id="pctStat">0%</div><div>整體完成率</div></div>
+        <div class="stat-box"><div class="stat-val" id="lastStat">尚未開始</div><div>最近開啟集數</div></div>
+      </div>
+      <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+    </section>
+    <nav id="filterBar" class="filters no-print">
+      <button class="btn active" data-round="all">全部 (39)</button>
+      <button class="btn" data-round="1">第一輪 EP.01–10</button>
+      <button class="btn" data-round="2">第二輪 EP.11–18</button>
+      <button class="btn" data-round="3">第三輪 EP.19–25</button>
+      <button class="btn" data-round="4">第四輪 EP.26–34</button>
+      <button class="btn" data-round="5">第五輪 EP.35–40</button>
+      <button class="btn" data-round="todo">未完成</button>
+    </nav>
+    <section id="grid" class="grid"></section>
+  </main>
+  <script>
+    const STORAGE_KEY = "gsat_vocab_progress_v4";
+    const EPISODES = [
+      { id: "ep01-02", ep: "EP.01–02", round: 1, file: "gsat-vocab-ep01-ep02.html", range: "1–44", count: 44, alpha: "A–C", keywords: "abandon advocate ambiguous" },
+      { id: "ep03", ep: "EP.03", round: 1, file: "gsat-vocab-ep03.html", range: "45–66", count: 22, alpha: "C–D", keywords: "confirm controversy decisive" },
+      { id: "ep04", ep: "EP.04", round: 1, file: "gsat-vocab-ep04.html", range: "67–88", count: 22, alpha: "D–F", keywords: "dispute enhance feasible" },
+      { id: "ep05", ep: "EP.05", round: 1, file: "gsat-vocab-ep05.html", range: "89–110", count: 22, alpha: "G–I", keywords: "guarantee hypothesis inevitably" },
+      { id: "ep06", ep: "EP.06", round: 1, file: "gsat-vocab-ep06.html", range: "111–132", count: 22, alpha: "I–L", keywords: "incentive legitimate mitigate" },
+      { id: "ep07", ep: "EP.07", round: 1, file: "gsat-vocab-ep07.html", range: "133–154", count: 22, alpha: "M–P", keywords: "navigate obstacle paradigm" },
+      { id: "ep08", ep: "EP.08", round: 1, file: "gsat-vocab-ep08.html", range: "155–176", count: 22, alpha: "Q–S", keywords: "reconcile scrutinize subsequent" },
+      { id: "ep09", ep: "EP.09", round: 1, file: "gsat-vocab-ep09.html", range: "177–198", count: 22, alpha: "S–T", keywords: "substantial tentative undermine" },
+      { id: "ep10", ep: "EP.10", round: 1, file: "gsat-vocab-ep10.html", range: "199–220", count: 22, alpha: "U–Z", keywords: "validate warrant yield" },
+      { id: "ep11", ep: "EP.11", round: 2, file: "gsat-vocab-ep11.html", range: "221–242", count: 22, alpha: "A–C", keywords: "acknowledge coincide compel" },
+      { id: "ep12", ep: "EP.12", round: 2, file: "gsat-vocab-ep12.html", range: "243–264", count: 22, alpha: "C–E", keywords: "constitute designate emerge" },
+      { id: "ep13", ep: "EP.13", round: 2, file: "gsat-vocab-ep13.html", range: "265–286", count: 22, alpha: "E–I", keywords: "evolve facilitate imply" },
+      { id: "ep14", ep: "EP.14", round: 2, file: "gsat-vocab-ep14.html", range: "287–308", count: 22, alpha: "I–M", keywords: "influence integrate maximize" },
+      { id: "ep15", ep: "EP.15", round: 2, file: "gsat-vocab-ep15.html", range: "309–330", count: 22, alpha: "M–P", keywords: "measure notion pursue" },
+      { id: "ep16", ep: "EP.16", round: 2, file: "gsat-vocab-ep16.html", range: "331–352", count: 22, alpha: "Q–S", keywords: "qualify safeguard shift" },
+      { id: "ep17", ep: "EP.17", round: 2, file: "gsat-vocab-ep17.html", range: "353–374", count: 22, alpha: "S–T", keywords: "significant suspend transform" },
+      { id: "ep18", ep: "EP.18", round: 2, file: "gsat-vocab-ep18.html", range: "375–396", count: 22, alpha: "T–W", keywords: "transmit trigger worsen" },
+      { id: "ep19", ep: "EP.19", round: 3, file: "gsat-vocab-ep19.html", range: "397–418", count: 22, alpha: "A–D", keywords: "abstract coherent distort" },
+      { id: "ep20", ep: "EP.20", round: 3, file: "gsat-vocab-ep20.html", range: "419–440", count: 22, alpha: "D–F", keywords: "diverse erode fragile" },
+      { id: "ep21", ep: "EP.21", round: 3, file: "gsat-vocab-ep21.html", range: "441–462", count: 22, alpha: "G–J", keywords: "generate hinder justify" },
+      { id: "ep22", ep: "EP.22", round: 3, file: "gsat-vocab-ep22.html", range: "463–484", count: 22, alpha: "L–O", keywords: "legitimate nuance overwhelm" },
+      { id: "ep23", ep: "EP.23", round: 3, file: "gsat-vocab-ep23.html", range: "485–506", count: 22, alpha: "P–R", keywords: "paradox prevalent resilient" },
+      { id: "ep24", ep: "EP.24", round: 3, file: "gsat-vocab-ep24.html", range: "507–528", count: 22, alpha: "R–S", keywords: "resolve salient subtle" },
+      { id: "ep25", ep: "EP.25", round: 3, file: "gsat-vocab-ep25.html", range: "529–550", count: 22, alpha: "S–W", keywords: "superficial ubiquitous withstand" },
+      { id: "ep26", ep: "EP.26", round: 4, file: "gsat-vocab-ep26.html", range: "551–572", count: 22, alpha: "A–C", keywords: "accelerate bolster compromise" },
+      { id: "ep27", ep: "EP.27", round: 4, file: "gsat-vocab-ep27.html", range: "573–594", count: 22, alpha: "C–F", keywords: "conceal deem flourish" },
+      { id: "ep28", ep: "EP.28", round: 4, file: "gsat-vocab-ep28.html", range: "595–616", count: 22, alpha: "F–I", keywords: "foster galvanize interfere" },
+      { id: "ep29", ep: "EP.29", round: 4, file: "gsat-vocab-ep29.html", range: "617–638", count: 22, alpha: "I–L", keywords: "interpret lament leverage" },
+      { id: "ep30", ep: "EP.30", round: 4, file: "gsat-vocab-ep30.html", range: "639–660", count: 22, alpha: "M–O", keywords: "manipulate nurture overlook" },
+      { id: "ep31", ep: "EP.31", round: 4, file: "gsat-vocab-ep31.html", range: "661–682", count: 22, alpha: "P–R", keywords: "perceive plausible reinforce" },
+      { id: "ep32", ep: "EP.32", round: 4, file: "gsat-vocab-ep32.html", range: "683–704", count: 22, alpha: "R–S", keywords: "reluctant stint sustain" },
+      { id: "ep33", ep: "EP.33", round: 4, file: "gsat-vocab-ep33.html", range: "705–726", count: 22, alpha: "T–V", keywords: "tackle vacillate vulnerable" },
+      { id: "ep34", ep: "EP.34", round: 4, file: "gsat-vocab-ep34.html", range: "727–748", count: 22, alpha: "W–Z+", keywords: "warrant withhold assimilate" },
+      { id: "ep35", ep: "EP.35", round: 5, file: "gsat-vocab-ep35.html", range: "749–770", count: 22, alpha: "A–V", keywords: "augment benevolent vindicate" },
+      { id: "ep36", ep: "EP.36", round: 5, file: "gsat-vocab-ep36.html", range: "771–792", count: 22, alpha: "A–Z", keywords: "abate adhere zealous" },
+      { id: "ep37", ep: "EP.37", round: 5, file: "gsat-vocab-ep37.html", range: "793–814", count: 22, alpha: "R–5", keywords: "round 5 core words" },
+      { id: "ep38", ep: "EP.38", round: 5, file: "gsat-vocab-ep38.html", range: "815–836", count: 22, alpha: "A–V", keywords: "accentuate volatile" },
+      { id: "ep39", ep: "EP.39", round: 5, file: "gsat-vocab-ep39.html", range: "837–858", count: 22, alpha: "A–C", keywords: "abstain culpable" },
+      { id: "ep40", ep: "EP.40", round: 5, file: "gsat-vocab-ep40.html", range: "859–880", count: 22, alpha: "D–W", keywords: "dogmatic unassuming whimsical" }
+    ];
+    let state = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { done: {}, lastEp: null }; } catch { return { done: {}, lastEp: null }; } })();
+    let currentRound = "all", armed = false;
+    const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
+    function updateStats() {
+      const doneEps = EPISODES.filter(e => state.done[e.id]);
+      const doneWords = doneEps.reduce((s, e) => s + e.count, 0);
+      const totalWords = EPISODES.reduce((s, e) => s + e.count, 0);
+      const pct = Math.round((doneEps.length / EPISODES.length) * 100);
+      document.getElementById("epStat").textContent = `${doneEps.length} / ${EPISODES.length}`;
+      document.getElementById("wordStat").textContent = `${doneWords} / ${totalWords}`;
+      document.getElementById("pctStat").textContent = `${pct}%`;
+      document.getElementById("lastStat").textContent = state.lastEp || "尚未開始";
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+    function renderGrid() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const list = EPISODES.filter(e => {
+        const done = Boolean(state.done[e.id]);
+        if (currentRound === "todo" && done) return false;
+        if (currentRound !== "all" && currentRound !== "todo" && e.round !== Number(currentRound)) return false;
+        return !q || `${e.ep} ${e.file} ${e.range} ${e.alpha} ${e.keywords}`.toLowerCase().includes(q);
+      });
+      document.getElementById("grid").innerHTML = list.map(e => {
+        const checked = Boolean(state.done[e.id]);
+        return `<article class="card ${checked ? "done" : ""}"><div><div class="card-meta"><span class="ep-tag">${e.ep} · 第 ${e.round} 輪</span><span>字首 ${e.alpha}</span></div><h2 class="card-title">第 ${e.range} 字</h2><div class="card-words">關鍵字：${e.keywords}</div></div><div class="card-actions"><label class="check-label"><input type="checkbox" data-id="${e.id}" ${checked ? "checked" : ""} /><span>已完成</span></label><a class="open-link" data-open="${e.ep}" href="${e.file}">開啟單字書</a></div></article>`;
+      }).join("");
+      document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.addEventListener("change", () => { state.done[cb.dataset.id] = cb.checked; saveState(); updateStats(); renderGrid(); }));
+      document.querySelectorAll("a[data-open]").forEach(a => a.addEventListener("click", () => { state.lastEp = a.dataset.open; saveState(); }));
+    }
+    document.getElementById("searchInput").addEventListener("input", renderGrid);
+    document.querySelectorAll("#filterBar .btn").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll("#filterBar .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active"); currentRound = btn.dataset.round; renderGrid();
+    }));
+    const resetBtn = document.getElementById("resetBtn");
+    resetBtn.addEventListener("click", () => {
+      if (!armed) { armed = true; resetBtn.textContent = "再按一次確認重設"; setTimeout(() => { armed = false; resetBtn.textContent = "重設進度"; }, 3000); return; }
+      state = { done: {}, lastEp: null }; saveState(); armed = false; resetBtn.textContent = "重設進度"; updateStats(); renderGrid();
+    });
+    updateStats(); renderGrid();
+  </script>
+</body>
+</html>

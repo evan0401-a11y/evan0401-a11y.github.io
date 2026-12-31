@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>學測最重要 22 字 EP.22（第 463–484 字）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --desk: #EAE5DC;
+      --paper: #FFFFFF;
+      --wine: #7A1C24;
+      --ink: #222222;
+      --muted: #5C5852;
+      --cream: #F4EFE6;
+      --line: #E0D8CC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--desk);
+      color: var(--ink);
+      font-family: "Noto Sans TC", sans-serif;
+      line-height: 1.6;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .btn {
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn.active, .btn-wine { background: var(--wine); border-color: var(--wine); color: #fff; }
+    .stage { max-width: 920px; margin: 24px auto 56px; padding: 0 14px; }
+    .page {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 36px 40px;
+      min-height: 1080px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .book.expanded .page, .page.active { display: flex; }
+    .book.expanded .page { margin-bottom: 20px; }
+    .eyebrow { color: var(--wine); font-size: 0.82rem; letter-spacing: 0.14em; font-weight: 700; }
+    h1 {
+      margin: 8px 0 6px;
+      font-family: "Noto Serif TC", serif;
+      font-size: 2.1rem;
+      border-bottom: 2px solid var(--wine);
+      padding-bottom: 10px;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 20px;
+      margin: 22px 0;
+    }
+    .toc-item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--line);
+      padding: 6px 2px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.94rem;
+    }
+    .toc-item:hover { color: var(--wine); }
+    .word-card {
+      border-top: 2px solid var(--wine);
+      padding-top: 16px;
+      margin-bottom: 22px;
+    }
+    .word-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .word-title { font-family: "Noto Serif TC", serif; font-size: 1.55rem; font-weight: 700; }
+    .word-num { color: var(--wine); font-weight: 700; margin-right: 6px; }
+    .ipa { color: var(--muted); font-size: 0.95rem; margin-left: 8px; }
+    .speak-btn {
+      padding: 4px 9px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--wine);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .speak-btn.playing { background: var(--wine); color: #fff; animation: pulse 0.9s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+    .example { margin: 8px 0; font-size: 0.98rem; }
+    .example-zh { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
+    .points { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.89rem; }
+    .point-box { border: 1px solid var(--line); padding: 9px 12px; }
+    .contrast {
+      margin-top: 10px;
+      background: var(--cream);
+      border-left: 3px solid var(--wine);
+      padding: 8px 12px;
+      font-size: 0.88rem;
+    }
+    .page-foot {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .quiz-item { border-bottom: 1px solid var(--line); padding: 12px 0; }
+    .quiz-expl { display: none; margin-top: 6px; background: var(--cream); padding: 8px 12px; font-size: 0.88rem; }
+    .quiz-expl.show { display: block; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .stage { margin: 0; max-width: none; padding: 0; }
+      .page { display: flex !important; border: none; min-height: auto; break-after: page; padding: 18px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar no-print">
+    <div class="toolbar-group">
+      <a class="btn" href="index.html">← 總目錄</a>
+      <button class="btn active" id="modeFlipBtn" type="button">翻頁模式</button>
+      <button class="btn" id="modeExpandBtn" type="button">全部展開／列印預覽</button>
+    </div>
+    <div class="toolbar-group">
+      <button class="btn active" data-lang="en-US" type="button">美式 US</button>
+      <button class="btn" data-lang="en-GB" type="button">英式 GB</button>
+      <button class="btn active" data-rate="1.0" type="button">1.0x</button>
+      <button class="btn" data-rate="0.75" type="button">0.75x</button>
+      <button class="btn" id="prevBtn" type="button">上一頁</button>
+      <span id="pageIndicator" style="font-size:0.86rem;min-width:68px;text-align:center;">1 / 13</span>
+      <button class="btn" id="nextBtn" type="button">下一頁</button>
+      <button class="btn btn-wine" type="button" onclick="window.print()">列印／PDF</button>
+    </div>
+  </header>
+
+  <main class="stage"><div class="book" id="book"></div></main>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const WORDS = [
+      { n: 463, w: "conjecture", ipa: "/kənˈdʒektʃər/", zh: "n./v. 推測、猜想", ex: "Early drafts contained more conjecture than evidence.", exZh: "早期草稿包含的推測多於證據。", p1: "可作名詞或動詞，常與 speculation 並論。", p2: "形容詞為 conjectural。", bad: "conjecture of to", good: "idle conjecture" },
+      { n: 464, w: "connive", ipa: "/kəˈnaɪv/", zh: "v. 默許、共謀", ex: "Watchdogs must not connive at data manipulation.", exZh: "監督機構不得默許資料造假。", p1: "常接 at 或 with。", p2: "名詞為 connivance。", bad: "connive to", good: "connive at" },
+      { n: 465, w: "consecrate", ipa: "/ˈkɒnsɪkreɪt/", zh: "v. 奉獻、祝聖", ex: "The archive was consecrated to open scholarship.", exZh: "這座檔案庫致力於開放學術研究。", p1: "常搭配 to。", p2: "名詞為 consecration。", bad: "consecrate for", good: "consecrate to" },
+      { n: 466, w: "conspicuous", ipa: "/kənˈspɪkjuəs/", zh: "adj. 顯眼的、引人注目的", ex: "Missing citations were conspicuous in the draft.", exZh: "草稿中缺少引文相當顯眼。", p1: "副詞為 conspicuously；反義詞為 inconspicuous。", p2: "常見搭配 conspicuous by one's absence。", bad: "conspicuousnessly", good: "conspicuous flaw" },
+      { n: 467, w: "contumacious", ipa: "/ˌkɒntjuˈmeɪʃəs/", zh: "adj. 抗命的、頑抗的", ex: "Contumacious refusal stalled the audit.", exZh: "頑抗的拒絕使稽核停滯。", p1: "法律與正式語體，指蓄意違抗權威。", p2: "名詞為 contumacy。", bad: "contumaciouslyly", good: "contumacious stance" },
+      { n: 468, w: "conundrum", ipa: "/kəˈnʌndrəm/", zh: "n. 難題、兩難之局", ex: "Balancing speed and depth is a classic conundrum.", exZh: "兼顧速度與深度是經典的難題。", p1: "近義詞為 dilemma / enigma。", p2: "常搭配 face / pose a conundrum。", bad: "conundrum to", good: "pose a conundrum" },
+      { n: 469, w: "convivial", ipa: "/kənˈvɪviəl/", zh: "adj. 歡樂的、好交際的", ex: "A convivial atmosphere encouraged peer sharing.", exZh: "歡樂融洽的氣氛鼓勵同儕分享。", p1: "名詞為 conviviality。", p2: "多用於聚會、研討會或團隊文化。", bad: "convivialityly", good: "convivial gathering" },
+      { n: 470, w: "copious", ipa: "/ˈkoʊpiəs/", zh: "adj. 大量的、豐富的", ex: "Copious annotations clarify complex passages.", exZh: "豐富的註解能釐清複雜段落。", p1: "副詞為 copiously。", p2: "常搭配 notes / examples / evidence。", bad: "copiousness", good: "copious notes" },
+      { n: 471, w: "corrigendum", ipa: "/ˌkɒrɪˈdʒendəm/", zh: "n. 勘誤事項", ex: "Publish a corrigendum for the printing error.", exZh: "針對印刷錯誤發布勘誤事項。", p1: "複數為 corrigenda。", p2: "出版與學術校對常見詞彙。", bad: "corrigendumsly", good: "list of corrigenda" },
+      { n: 472, w: "cosset", ipa: "/ˈkɒsɪt/", zh: "v. 嬌慣、過度呵護", ex: "Over-cosseting learners can weaken resilience.", exZh: "過度呵護學習者可能削弱抗壓韌性。", p1: "英式與文學語體，近義詞為 coddle / pamper。", p2: "可作名詞指受寵愛者。", bad: "cosset to", good: "cosseted youth" },
+      { n: 473, w: "coterie", ipa: "/ˈkoʊtəri/", zh: "n. 小圈子、派系", ex: "A tight coterie reviewed the early prototype.", exZh: "一個緊密的小圈子審閱了早期原型。", p1: "多指共享興趣或權力的封閉群體。", p2: "近義詞為 clique / circle。", bad: "coterie to", good: "exclusive coterie" },
+      { n: 474, w: "covenant", ipa: "/ˈkʌvənənt/", zh: "n./v. 契約、盟約", ex: "Academic honor acts as a shared covenant.", exZh: "學術榮譽如同共同的契約。", p1: "法律與歷史語境常見。", p2: "可接 with 或 to。", bad: "covenant of", good: "sacred covenant" },
+      { n: 475, w: "credulous", ipa: "/ˈkredjələs/", zh: "adj. 輕信的、易受騙的", ex: "Credulous readers accept unverified headlines.", exZh: "輕信的讀者會接受未經查證的標題。", p1: "勿與 credible（可信的）混用。", p2: "名詞為 credulity。", bad: "credible audience", good: "credulous audience" },
+      { n: 476, w: "cringe", ipa: "/krɪndʒ/", zh: "v./n. 畏縮、尷尬退縮", ex: "Editors cringe at avoidable grammar slips.", exZh: "編輯對可避免的文法失誤感到尷尬。", p1: "常接 at。", p2: "口語與寫作皆可用於形容窘迫反應。", bad: "cringe to", good: "cringe at" },
+      { n: 477, w: "criterion", ipa: "/kraɪˈtɪəriən/", zh: "n. 標準、準則", ex: "Clarity remains the primary criterion.", exZh: "清晰度仍是首要標準。", p1: "複數為 criteria（勿用 criterias）。", p2: "常搭配 grading / selection criterion。", bad: "criterias", good: "criteria" },
+      { n: 478, w: "cryptic", ipa: "/ˈkrɪptɪk/", zh: "adj. 隱晦的、含義難解的", ex: "Cryptic margin notes baffled the class.", exZh: "隱晦的眉批讓全班摸不著頭緒。", p1: "副詞為 cryptically。", p2: "常搭配 clue / remark / message。", bad: "crypticly", good: "cryptic note" },
+      { n: 479, w: "culpable", ipa: "/ˈkʌlpəbl/", zh: "adj. 有罪責的、應受責備的", ex: "Negligent editors remain culpable for omissions.", exZh: "疏忽的編輯對遺漏負有可歸責之過。", p1: "名詞為 culpability；常接 for。", p2: "反義詞為 blameless / inculpable。", bad: "culpable to", good: "culpable for" },
+      { n: 480, w: "cupidity", ipa: "/kjuːˈpɪdəti/", zh: "n. 貪婪、貪財", ex: "Unchecked cupidity erodes public trust.", exZh: "不受節制的貪婪會侵蝕公眾信任。", p1: "正式與文學語體，近義詞為 avarice。", p2: "形容詞為 cupiditous。", bad: "cupidityly", good: "unchecked cupidity" },
+      { n: 481, w: "curmudgeon", ipa: "/kərˈmʌdʒən/", zh: "n. 脾氣乖戾的人、老頑固", ex: "Even a curmudgeon praised the clean layout.", exZh: "就連老頑固也讚賞這份俐落的版面。", p1: "形容詞為 curmudgeonly。", p2: "帶幽默或刻薄的人物描寫色彩。", bad: "curmudgeonlyly", good: "gruff curmudgeon" },
+      { n: 482, w: "cursory", ipa: "/ˈkɜːrsəri/", zh: "adj. 粗略的、草率的", ex: "A cursory glance misses subtle traps.", exZh: "粗略一瞥會漏掉細微陷阱。", p1: "副詞為 cursorily。", p2: "常搭配 glance / check / review。", bad: "cursoryly", good: "cursory review" },
+      { n: 483, w: "cynical", ipa: "/ˈsɪnɪkl/", zh: "adj. 憤世嫉俗的、犬儒的", ex: "Cynical framing dismisses genuine reforms.", exZh: "憤世嫉俗的框架會抹殺真誠的改革。", p1: "名詞為 cynicism；副詞為 cynically。", p2: "常搭配 view / attitude / remark。", bad: "cynicalness", good: "cynical view" },
+      { n: 484, w: "dearth", ipa: "/dɜːrθ/", zh: "n. 缺乏、稀少", ex: "There is a dearth of longitudinal studies.", exZh: "縱貫性研究相當缺乏。", p1: "固定搭配 a dearth of + 不可數／複數名詞。", p2: "近義詞為 paucity / scarcity。", bad: "dearth in", good: "dearth of data" }
+    ];
+
+    const QUIZ = [
+      { id: "q1", type: "mcq", q: "1. 「輕信的讀者」應選用哪一形容詞？", opts: ["A. credible", "B. credulous", "C. cryptic"], ans: "B", expl: "credulous 指輕信的；credible 指可信的。" },
+      { id: "q2", type: "mcq", q: "2. 「criterion」的正確複數形為？", opts: ["A. criterias", "B. criteria", "C. criterions"], ans: "B", expl: "criterion 為單數，複數為 criteria。" },
+      { id: "q3", type: "mcq", q: "3. 「縱貫性研究相當缺乏」最自然的搭配是？", opts: ["A. dearth in", "B. dearth of", "C. dearth for"], ans: "B", expl: "固定搭配為 a dearth of。" },
+      { id: "q4", type: "mcq", q: "4. 「默許資料造假」常見介系詞為？", opts: ["A. connive at", "B. connive to", "C. connive for"], ans: "A", expl: "connive at 表示默許或縱容不當行為。" },
+      { id: "q5", type: "mcq", q: "5. 「粗略的檢視」最適合選用哪一詞？", opts: ["A. cursory", "B. convivial", "C. culpable"], ans: "A", expl: "cursory 指粗略、草率的。" },
+      { id: "q6", type: "fill", q: "6. 填空：Publish a _______ (勘誤事項) for the printing error.", ans: "corrigendum", expl: "corrigendum 指勘誤事項，複數為 corrigenda。" },
+      { id: "q7", type: "fill", q: "7. 填空：Editors _______ (cringe) at avoidable grammar slips.", ans: "cringe", expl: "cringe at 表示對某事感到尷尬或退縮。" },
+      { id: "q8", type: "fill", q: "8. 填空：Negligent editors remain culpable _______ (介系詞) omissions.", ans: "for", expl: "culpable for 表示對過失負有可歸責之咎。" }
+    ];
+
+    const STORAGE_KEY = "gsat_vocab_ep22_quiz_v1";
+    let lang = "en-US", rate = 1.0, page = 0, expanded = false;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function speak(text, btn) {
+      if (!("speechSynthesis" in window)) {
+        showToast("此瀏覽器不支援語音朗讀，請參考 IPA 音標。");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      document.querySelectorAll(".speak-btn.playing").forEach(b => b.classList.remove("playing"));
+      const u = new SpeechSynthesisUtterance(text.trim());
+      u.lang = lang;
+      u.rate = rate;
+      if (btn) btn.classList.add("playing");
+      u.onend = u.onerror = () => btn && btn.classList.remove("playing");
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderBook() {
+      const book = document.getElementById("book");
+      const pages = [];
+
+      const tocLinks = WORDS.map((w, i) => {
+        const targetPage = Math.floor(i / 2) + 1;
+        return `<a class="toc-item" href="#p${targetPage}" data-jump="${targetPage}"><span><strong>${w.n}. ${w.w.trim()}</strong></span><span>${w.zh}</span></a>`;
+      }).join("");
+
+      pages.push(`
+        <section class="page active" id="p0">
+          <div>
+            <div class="eyebrow">ISSUE 22 · ROUND 3 · WORDS 463–484</div>
+            <h1>學測最重要 22 字 EP.22</h1>
+            <p style="color:var(--muted);margin:0;">第三輪核心地雷字收官｜極簡紙本雜誌美學 × IPA × 美英發音</p>
+            <div class="toc-grid">${tocLinks}</div>
+          </div>
+          <div class="page-foot"><span>EVAN 英文｜學測核心地雷字</span><span>第 1 / 13 頁</span></div>
+        </section>
+      `);
+
+      for (let i = 0; i < WORDS.length; i += 2) {
+        const pNo = i / 2 + 1;
+        const pair = WORDS.slice(i, i + 2).map(w => `
+          <article class="word-card">
+            <div class="word-head">
+              <div>
+                <span class="word-num">${w.n}.</span>
+                <span class="word-title">${w.w.trim()}</span>
+                <span class="ipa">${w.ipa}</span>
+                <strong style="margin-left:10px;color:var(--wine);">${w.zh}</strong>
+              </div>
+              <button class="speak-btn" type="button" data-say="${w.w.trim()}">🔊 朗讀</button>
+            </div>
+            <div class="example">${w.ex}</div>
+            <div class="example-zh">${w.exZh}</div>
+            <div class="points">
+              <div class="point-box"><strong>考點一：</strong>${w.p1}</div>
+              <div class="point-box"><strong>考點二：</strong>${w.p2}</div>
+            </div>
+            <div class="contrast">❌ 誤寫：${w.bad} ｜ ✅ 正寫：<strong>${w.good}</strong></div>
+          </article>
+        `).join("");
+        pages.push(`
+          <section class="page" id="p${pNo}">
+            <div>${pair}</div>
+            <div class="page-foot"><span>EP.22 · 第 ${WORDS[i].n}–${WORDS[i + 1].n} 字</span><span>第 ${pNo + 1} / 13 頁</span></div>
+          </section>
+        `);
+      }
+
+      const quizHtml = QUIZ.map(item => {
+        if (item.type === "mcq") {
+          const radios = item.opts.map(opt => {
+            const val = opt.slice(0, 1);
+            return `<label style="margin-right:14px;cursor:pointer;"><input type="radio" name="${item.id}" value="${val}" /> ${opt}</label>`;
+          }).join("");
+          return `<div class="quiz-item"><div><strong>${item.q}</strong></div><div style="margin-top:6px;">${radios}</div><div class="quiz-expl" id="expl_${item.id}">${item.expl}</div></div>`;
+        }
+        return `<div class="quiz-item"><div><strong>${item.q}</strong></div><div style="margin-top:6px;"><input type="text" data-fill="${item.id}" placeholder="輸入答案" style="padding:5px 8px;border:1px solid var(--line);" /></div><div class="quiz-expl" id="expl_${item.id}">${item.expl}</div></div>`;
+      }).join("");
+
+      pages.push(`
+        <section class="page" id="p12">
+          <div>
+            <div class="eyebrow">SELF-CHECK · PAGE 13</div>
+            <h2 style="font-family:'Noto Serif TC',serif;margin:6px 0 12px;color:var(--wine);">驗收小測驗｜地雷排查</h2>
+            <div class="toolbar-group no-print" style="margin-bottom:12px;">
+              <button class="btn btn-wine" id="gradeBtn" type="button">送出批改</button>
+              <button class="btn" id="toggleExplBtn" type="button">顯示／隱藏解析</button>
+              <button class="btn" id="resetQuizBtn" type="button">重置作答</button>
+              <span id="scoreText" style="margin-left:8px;font-weight:700;color:var(--wine);"></span>
+            </div>
+            ${quizHtml}
+          </div>
+          <div class="page-foot"><span>EP.22 驗收小測驗</span><span>第 13 / 13 頁</span></div>
+        </section>
+      `);
+
+      book.innerHTML = pages.join("");
+      bindEvents();
+      restoreQuizRecord();
+      syncPage();
+    }
+
+    function restoreQuizRecord() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (typeof data.score === "number" && typeof data.total === "number") {
+          document.getElementById("scoreText").textContent = `上次得分：${data.score} / ${data.total}`;
+        }
+      } catch {}
+    }
+
+    function syncPage() {
+      document.querySelectorAll(".page").forEach((el, idx) => el.classList.toggle("active", expanded || idx === page));
+      document.getElementById("pageIndicator").textContent = expanded ? "全部展開" : `${page + 1} / 13`;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll("[data-say]").forEach(btn => btn.addEventListener("click", () => speak(btn.dataset.say, btn)));
+      document.querySelectorAll("[data-jump]").forEach(a => a.addEventListener("click", (e) => {
+        e.preventDefault();
+        expanded = false;
+        document.getElementById("book").classList.remove("expanded");
+        page = Number(a.dataset.jump);
+        syncPage();
+      }));
+      document.getElementById("gradeBtn").addEventListener("click", () => {
+        let correct = 0;
+        QUIZ.forEach(item => {
+          let ok = false;
+          if (item.type === "mcq") {
+            const checked = document.querySelector(`input[name="${item.id}"]:checked`);
+            ok = checked && checked.value === item.ans;
+          } else {
+            const inp = document.querySelector(`input[data-fill="${item.id}"]`);
+            ok = inp && inp.value.trim().toLowerCase() === item.ans.toLowerCase();
+          }
+          if (ok) correct++;
+          document.getElementById(`expl_${item.id}`).classList.add("show");
+        });
+        document.getElementById("scoreText").textContent = `得分：${correct} / ${QUIZ.length}`;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ score: correct, total: QUIZ.length, updatedAt: Date.now() })); } catch {}
+      });
+      document.getElementById("toggleExplBtn").addEventListener("click", () => {
+        document.querySelectorAll(".quiz-expl").forEach(el => el.classList.toggle("show"));
+      });
+      document.getElementById("resetQuizBtn").addEventListener("click", () => {
+        document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+        document.querySelectorAll('input[data-fill]').forEach(i => i.value = "");
+        document.querySelectorAll(".quiz-expl").forEach(el => el.classList.remove("show"));
+        document.getElementById("scoreText").textContent = "";
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      });
+    }
+
+    document.getElementById("modeFlipBtn").addEventListener("click", () => {
+      expanded = false;
+      document.getElementById("book").classList.remove("expanded");
+      document.getElementById("modeFlipBtn").classList.add("active");
+      document.getElementById("modeExpandBtn").classList.remove("active");
+      syncPage();
+    });
+    document.getElementById("modeExpandBtn").addEventListener("click", () => {
+      expanded = true;
+      document.getElementById("book").classList.add("expanded");
+      document.getElementById("modeExpandBtn").classList.add("active");
+      document.getElementById("modeFlipBtn").classList.remove("active");
+      syncPage();
+    });
+    document.querySelectorAll("[data-lang]").forEach(btn => btn.addEventListener("click", () => {
+      lang = btn.dataset.lang;
+      document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b === btn));
+    }));
+    document.querySelectorAll("[data-rate]").forEach(btn => btn.addEventListener("click", () => {
+      rate = Number(btn.dataset.rate);
+      document.querySelectorAll("[data-rate]").forEach(b => b.classList.toggle("active", b === btn));
+    }));
+    document.getElementById("prevBtn").addEventListener("click", () => { if (page > 0) { page--; syncPage(); } });
+    document.getElementById("nextBtn").addEventListener("click", () => { if (page < 12) { page++; syncPage(); } });
+    document.addEventListener("keydown", (e) => {
+      if (expanded) return;
+      if (e.key === "ArrowRight" && page < 12) { page++; syncPage(); }
+      if (e.key === "ArrowLeft" && page > 0) { page--; syncPage(); }
+    });
+
+    renderBook();
+  </script>
+</body>
+</html>

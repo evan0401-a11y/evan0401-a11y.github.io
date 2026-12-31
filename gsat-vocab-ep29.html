@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>學測最重要 22 字 EP.29（第 617–638 字）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --desk: #EAE5DC;
+      --paper: #FFFFFF;
+      --wine: #7A1C24;
+      --ink: #222222;
+      --muted: #5C5852;
+      --cream: #F4EFE6;
+      --line: #E0D8CC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--desk);
+      color: var(--ink);
+      font-family: "Noto Sans TC", sans-serif;
+      line-height: 1.6;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .btn {
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn.active, .btn-wine { background: var(--wine); border-color: var(--wine); color: #fff; }
+    .stage { max-width: 920px; margin: 24px auto 56px; padding: 0 14px; }
+    .page {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 36px 40px;
+      min-height: 1080px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .book.expanded .page, .page.active { display: flex; }
+    .book.expanded .page { margin-bottom: 20px; }
+    .eyebrow { color: var(--wine); font-size: 0.82rem; letter-spacing: 0.14em; font-weight: 700; }
+    h1 {
+      margin: 8px 0 6px;
+      font-family: "Noto Serif TC", serif;
+      font-size: 2.1rem;
+      border-bottom: 2px solid var(--wine);
+      padding-bottom: 10px;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 20px;
+      margin: 22px 0;
+    }
+    .toc-item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--line);
+      padding: 6px 2px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.94rem;
+    }
+    .toc-item:hover { color: var(--wine); }
+    .word-card {
+      border-top: 2px solid var(--wine);
+      padding-top: 16px;
+      margin-bottom: 22px;
+    }
+    .word-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .word-title { font-family: "Noto Serif TC", serif; font-size: 1.55rem; font-weight: 700; }
+    .word-num { color: var(--wine); font-weight: 700; margin-right: 6px; }
+    .ipa { color: var(--muted); font-size: 0.95rem; margin-left: 8px; }
+    .speak-btn {
+      padding: 4px 9px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--wine);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .speak-btn.playing { background: var(--wine); color: #fff; animation: pulse 0.9s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+    .example { margin: 8px 0; font-size: 0.98rem; }
+    .example-zh { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
+    .points { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.89rem; }
+    .point-box { border: 1px solid var(--line); padding: 9px 12px; }
+    .contrast {
+      margin-top: 10px;
+      background: var(--cream);
+      border-left: 3px solid var(--wine);
+      padding: 8px 12px;
+      font-size: 0.88rem;
+    }
+    .page-foot {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .quiz-item { border-bottom: 1px solid var(--line); padding: 12px 0; }
+    .quiz-expl { display: none; margin-top: 6px; background: var(--cream); padding: 8px 12px; font-size: 0.88rem; }
+    .quiz-expl.show { display: block; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .stage { margin: 0; max-width: none; padding: 0; }
+      .page { display: flex !important; border: none; min-height: auto; break-after: page; padding: 18px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar no-print">
+    <div class="toolbar-group">
+      <a class="btn" href="index.html">← 總目錄</a>
+      <button class="btn active" id="modeFlipBtn" type="button">翻頁模式</button>
+      <button class="btn" id="modeExpandBtn" type="button">全部展開／列印預覽</button>
+    </div>
+    <div class="toolbar-group">
+      <button class="btn active" data-lang="en-US" type="button">美式 US</button>
+      <button class="btn" data-lang="en-GB" type="button">英式 GB</button>
+      <button class="btn active" data-rate="1.0" type="button">1.0x</button>
+      <button class="btn" data-rate="0.75" type="button">0.75x</button>
+      <button class="btn" id="prevBtn" type="button">上一頁</button>
+      <span id="pageIndicator" style="font-size:0.86rem;min-width:68px;text-align:center;">1 / 13</span>
+      <button class="btn" id="nextBtn" type="button">下一頁</button>
+      <button class="btn btn-wine" type="button" onclick="window.print()">列印／PDF</button>
+    </div>
+  </header>
+
+  <main class="stage"><div class="book" id="book"></div></main>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const WORDS = [
+      { n: 617, w: "iniquity", ipa: "/ɪˈnɪkwəti/", zh: "n. 不公不義、邪惡行為", ex: "Reformers exposed systemic iniquity in access.", exZh: "改革者揭露了資源取得上的制度性不公。", p1: "形容詞為 iniquitous；複數為 iniquities。", p2: "正式與道德評論語體。", bad: "iniquityly", good: "systemic iniquity" },
+      { n: 618, w: "innocuous", ipa: "/ɪˈnɒkjuəs/", zh: "adj. 無害的、不具冒犯性的", ex: "Even innocuous jokes can misfire in text.", exZh: "即便在文字中無害的玩笑也可能誤踩地雷。", p1: "副詞為 innocuously；反義詞為 noxious / pernicious。", p2: "常搭配 remark / habit / compound。", bad: "innocuousness", good: "innocuous comment" },
+      { n: 619, w: "insatiable", ipa: "/ɪnˈseɪʃəbl/", zh: "adj. 無法滿足的、貪得無厭的", ex: "An insatiable curiosity drives deep reading.", exZh: "永不滿足的好奇心推動深度閱讀。", p1: "副詞為 insatiably；名詞為 insatiability。", p2: "常接 for 或 of。", bad: "insatiable to", good: "insatiable curiosity" },
+      { n: 620, w: "insensible", ipa: "/ɪnˈsensəbl/", zh: "adj. 無知覺的、麻木不仁的", ex: "Overexposure leaves readers insensible to alerts.", exZh: "過度暴露會讓讀者對警示麻木。", p1: "常接 to 或 of。", p2: "勿與 insensitive（缺乏同理心的）完全等同。", bad: "insensible for", good: "insensible to" },
+      { n: 621, w: "insipid", ipa: "/ɪnˈsɪpɪd/", zh: "adj. 乏味的、平淡無奇的", ex: "Generic summaries read insipid without examples.", exZh: "缺少實例的泛泛摘要讀起來索然無味。", p1: "副詞為 insipidly；名詞為 insipidity。", p2: "可指食物無味或文章平淡。", bad: "insipidlyly", good: "insipid prose" },
+      { n: 622, w: "insolent", ipa: "/ˈɪnsələnt/", zh: "adj. 無禮的、傲慢挑釁的", ex: "Insolent replies derail constructive feedback.", exZh: "傲慢無禮的回覆會讓建設性回饋破局。", p1: "副詞為 insolently；名詞為 insolence。", p2: "近義詞為 impudent / contumelious。", bad: "insolentness", good: "insolent tone" },
+      { n: 623, w: "insouciant", ipa: "/ɪnˈsuːsiənt/", zh: "adj. 漫不經心的、灑脫的", ex: "An insouciant shrug masked careful prep.", exZh: "漫不經心的一聳肩掩飾了審慎準備。", p1: "副詞為 insouciantly；名詞為 insouciance。", p2: "源自法語，帶輕鬆從容色彩。", bad: "insouciantlyly", good: "insouciant air" },
+      { n: 624, w: "intangible", ipa: "/ɪnˈtændʒəbl/", zh: "adj./n. 無形的、難以量化的", ex: "Confidence is an intangible asset in exams.", exZh: "自信是考試中無形卻關鍵的資產。", p1: "反義詞為 tangible；複數可指無形資產。", p2: "常搭配 benefits / heritage / assets。", bad: "intangiblely", good: "intangible value" },
+      { n: 625, w: "integral", ipa: "/ˈɪntɪɡrəl/", zh: "adj./n. 不可或缺的、整體的", ex: "Error logs are integral to spaced review.", exZh: "錯題紀錄是間隔複習不可或缺的一環。", p1: "固定搭配 integral to。", p2: "寫作替換 essential / vital 的高頻詞。", bad: "integral for", good: "integral to" },
+      { n: 626, w: "intractable", ipa: "/ɪnˈtræktəbl/", zh: "adj. 棘手的、難以解決的", ex: "Layered drills tame intractable grammar traps.", exZh: "分層演練能馴服棘手的文法陷阱。", p1: "名詞為 intractability；反義詞為 tractable。", p2: "常搭配 problem / dispute / deficit。", bad: "intractablyly", good: "intractable issue" },
+      { n: 627, w: "intransigent", ipa: "/ɪnˈtrænsɪdʒənt/", zh: "adj. 不妥協的、頑固到底的", ex: "Intransigent stances stall policy compromises.", exZh: "不妥協的立場會使政策折衷停擺。", p1: "名詞為 intransigence。", p2: "近義詞為 unyielding / obdurate。", bad: "intransigentlyly", good: "intransigent refusal" },
+      { n: 628, w: "intrepid", ipa: "/ɪnˈtrepɪd/", zh: "adj. 無畏的、勇敢果決的", ex: "Intrepid learners tackle unfamiliar genres.", exZh: "無畏的學習者敢於挑戰陌生文類。", p1: "副詞為 intrepidly；近義詞為 dauntless / fearless。", p2: "正式褒義，常搭配 explorer / spirit。", bad: "intrepidlyly", good: "intrepid pioneer" },
+      { n: 629, w: "inured", ipa: "/ɪˈnjʊərd/", zh: "adj. 習慣於（困境的）、麻木的", ex: "Students grew inured to routine pop quizzes.", exZh: "學生對例行小考漸漸習以為常。", p1: "固定搭配 inured to + N/V-ing。", p2: "動詞為 inure。", bad: "inured for", good: "inured to" },
+      { n: 630, w: "invective", ipa: "/ɪnˈvektɪv/", zh: "n./adj. 謾罵、痛斥的", ex: "Trade invective for measured counterarguments.", exZh: "把謾罵換成有分寸的反駁。", p1: "多作不可數名詞，常接 against。", p2: "近義詞為 vituperation / diatribe。", bad: "invectively", good: "bitter invective" },
+      { n: 631, w: "inveigh", ipa: "/ɪnˈveɪ/", zh: "v. 痛斥、猛烈抨擊", ex: "Columns inveighed against opaque grading.", exZh: "專欄猛烈抨擊不透明的評分制度。", p1: "固定搭配 inveigh against。", p2: "正式語體，近義詞為 fulminate。", bad: "inveigh to", good: "inveigh against" },
+      { n: 632, w: "inveterate", ipa: "/ɪnˈvetərət/", zh: "adj. 積習已深的、根深蒂固的", ex: "Even inveterate procrastinators benefit from timers.", exZh: "就連積習已深的拖延者也能從計時器受惠。", p1: "多用於習慣、偏見或嗜好。", p2: "常搭配 habit / skeptic / critic。", bad: "inveteratelyly", good: "inveterate habit" },
+      { n: 633, w: "invidious", ipa: "/ɪnˈvɪdiəs/", zh: "adj. 引人反感的、不公平挑撥的", ex: "Avoid invidious comparisons among cohorts.", exZh: "避免在群體間做出挑撥對立的比較。", p1: "副詞為 invidiously。", p2: "常搭配 distinction / comparison。", bad: "invidiousness", good: "invidious comparison" },
+      { n: 634, w: "irascible", ipa: "/ɪˈræsəbl/", zh: "adj. 易怒的、暴躁的", ex: "Irascible tones weaken persuasive essays.", exZh: "易怒的語氣會削弱議論文說服力。", p1: "名詞為 irascibility；近義詞為 choleric。", p2: "常搭配 temper / disposition。", bad: "irasciblyly", good: "irascible mood" },
+      { n: 635, w: "irenic", ipa: "/aɪˈriːnɪk/", zh: "adj. 倡導和平的、調和的", ex: "An irenic closing bridged rival viewpoints.", exZh: "平和的結語搭起了對立觀點間的橋樑。", p1: "反義詞為 polemical / bellicose。", p2: "神學、外交與評論偶見詞彙。", bad: "irenicly", good: "irenic tone" },
+      { n: 636, w: "irresolute", ipa: "/ɪˈrezəluːt/", zh: "adj. 優柔寡斷的、猶豫的", ex: "Irresolute editing leaves drafts fragmented.", exZh: "優柔寡斷的修改會讓草稿支離破碎。", p1: "副詞為 irresolutely；反義詞為 resolute。", p2: "常搭配 leader / decision / stance。", bad: "irresolutelyly", good: "irresolute choice" },
+      { n: 637, w: "itinerant", ipa: "/aɪˈtɪnərənt/", zh: "adj./n. 巡迴的、流動工作者", ex: "Itinerant lecturers taught across rural schools.", exZh: "巡迴講師在偏鄉學校間授課。", p1: "名詞為 itinerary（行程表，拼法相近易混）。", p2: "常搭配 scholars / preachers / workers。", bad: "itinerantly", good: "itinerant teacher" },
+      { n: 638, w: "jaundiced", ipa: "/ˈdʒɔːndɪst/", zh: "adj. 帶有偏見的、憤世嫉俗的", ex: "A jaundiced eye spots motives before facts.", exZh: "帶偏見的眼光會先看動機再看事實。", p1: "原指黃疸，比喻心態偏頗或酸楚。", p2: "常見搭配 jaundiced view / eye。", bad: "jaundicedly", good: "jaundiced view" }
+    ];
+
+    const QUIZ = [
+      { id: "q1", type: "mcq", q: "1. 「錯題紀錄是間隔複習不可或缺的一環」最正確的介系詞搭配是？", opts: ["A. integral to", "B. integral for", "C. integral with"], ans: "A", expl: "固定搭配為 integral to。" },
+      { id: "q2", type: "mcq", q: "2. 「對例行小考漸漸習慣、麻木」常見搭配為？", opts: ["A. inured to", "B. inured for", "C. inured by"], ans: "A", expl: "inured to 表示習慣或麻木於某事。" },
+      { id: "q3", type: "mcq", q: "3. 「猛烈抨擊不透明制度」最適合的動詞搭配是？", opts: ["A. inveigh against", "B. inveigh to", "C. inveigh for"], ans: "A", expl: "inveigh against 表示痛斥或抨擊。" },
+      { id: "q4", type: "mcq", q: "4. 「無害的玩笑」應選用哪一形容詞？", opts: ["A. innocuous", "B. invidious", "C. irascible"], ans: "A", expl: "innocuous 指無害的、不具冒犯性的。" },
+      { id: "q5", type: "mcq", q: "5. 「棘手難解的問題」最貼切的形容詞為？", opts: ["A. intractable", "B. irenic", "C. insipid"], ans: "A", expl: "intractable 指棘手、難以解決的。" },
+      { id: "q6", type: "fill", q: "6. 填空：An _______ (insatiable) curiosity drives deep reading.", ans: "insatiable", expl: "insatiable 指無法滿足的、貪得無厭的。" },
+      { id: "q7", type: "fill", q: "7. 填空：Confidence is an _______ (intangible) asset in exams.", ans: "intangible", expl: "intangible 指無形的、難以量化的。" },
+      { id: "q8", type: "fill", q: "8. 填空：A _______ (jaundiced) eye spots motives before facts.", ans: "jaundiced", expl: "jaundiced 比喻帶有偏見或憤世嫉俗的。" }
+    ];
+
+    const STORAGE_KEY = "gsat_vocab_ep29_quiz_v1";
+    let lang = "en-US", rate = 1.0, page = 0, expanded = false;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function speak(text, btn) {
+      if (!("speechSynthesis" in window)) {
+        showToast("此瀏覽器不支援語音朗讀，請參考 IPA 音標。");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      document.querySelectorAll(".speak-btn.playing").forEach(b => b.classList.remove("playing"));
+      const u = new SpeechSynthesisUtterance(text.trim());
+      u.lang = lang;
+      u.rate = rate;
+      if (btn) btn.classList.add("playing");
+      u.onend = u.onerror = () => btn && btn.classList.remove("playing");
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderBook() {
+      const book = document.getElementById("book");
+      const pages = [];
+
+      const tocLinks = WORDS.map((w, i) => {
+        const targetPage = Math.floor(i / 2) + 1;
+        return `<a class="toc-item" href="#p${targetPage}" data-jump="${targetPage}"><span><strong>${w.n}. ${w.w.trim()}</strong></span><span>${w.zh}</span></a>`;
+      }).join("");
+
+      pages.push(`
+        <section class="page active" id="p0">
+          <div>
+            <div class="eyebrow">ISSUE 29 · ROUND 3 · WORDS 617–638</div>
+            <h1>學測最重要 22 字 EP.29</h1>
+            <p style="color:var(--muted);margin:0;">第三輪核心地雷字｜極簡紙本雜誌美學 × IPA × 美英發音</p>
+            <div class="toc-grid">${tocLinks}</div>
+          </div>
+          <div class="page-foot"><span>EVAN 英文｜學測核心地雷字</span><span>第 1 / 13 頁</span></div>
+        </section>
+      `);
+
+      for (let i = 0; i < WORDS.length; i += 2) {
+        const pNo = i / 2 + 1;
+        const pair = WORDS.slice(i, i + 2).map(w => `
+          <article class="word-card">
+            <div class="word-head">
+              <div>
+                <span class="word-num">${w.n}.</span>
+                <span class="word-title">${w.w.trim()}</span>
+                <span class="ipa">${w.ipa}</span>
+                <strong style="margin-left:10px;color:var(--wine);">${w.zh}</strong>
+              </div>
+              <button class="speak-btn" type="button" data-say="${w.w.trim()}">🔊 朗讀</button>
+            </div>
+            <div class="example">${w.ex}</div>
+            <div class="example-zh">${w.exZh}</div>
+            <div class="points">
+              <div class="point-box"><strong>考點一：</strong>${w.p1}</div>
+              <div class="point-box"><strong>考點二：</strong>${w.p2}</div>
+            </div>
+            <div class="contrast">❌ 誤寫：${w.bad} ｜ ✅ 正寫：<strong>${w.good}</strong></div>
+          </article>
+        `).join("");
+        pages.push(`
+          <section class="page" id="p${pNo}">
+            <div>${pair}</div>
+            <div class="page-foot"><span>EP.29 · 第 ${WORDS[i].n}–${WORDS[i + 1].n} 字</span><span>第 ${pNo + 1} / 13 頁</span></div>
+          </section>
+        `);
+      }
+
+      const quizHtml = QUIZ.map(item => {
+        if (item.type === "mcq") {
+          const radios = item.opts.map(opt => {
+            const val = opt.slice(0, 1);
+            return `<label style="margin-right:14px;cursor:pointer;"><input type="radio" name="${item.id}" value="${val}" /> ${opt}</label>`;
+          }).join("");
+          return `<div class="quiz-item"><div><strong>${item.q}</strong></div><div style="margin-top:6px;">${radios}</div><div class="quiz-expl" id="expl_${item.id}">${item.expl}</div></div>`;
+        }
+        return `<div class="quiz-item"><div><strong>${item.q}</strong></div><div style="margin-top:6px;"><input type="text" data-fill="${item.id}" placeholder="輸入答案" style="padding:5px 8px;border:1px solid var(--line);" /></div><div class="quiz-expl" id="expl_${item.id}">${item.expl}</div></div>`;
+      }).join("");
+
+      pages.push(`
+        <section class="page" id="p12">
+          <div>
+            <div class="eyebrow">SELF-CHECK · PAGE 13</div>
+            <h2 style="font-family:'Noto Serif TC',serif;margin:6px 0 12px;color:var(--wine);">驗收小測驗｜地雷排查</h2>
+            <div class="toolbar-group no-print" style="margin-bottom:12px;">
+              <button class="btn btn-wine" id="gradeBtn" type="button">送出批改</button>
+              <button class="btn" id="toggleExplBtn" type="button">顯示／隱藏解析</button>
+              <button class="btn" id="resetQuizBtn" type="button">重置作答</button>
+              <span id="scoreText" style="margin-left:8px;font-weight:700;color:var(--wine);"></span>
+            </div>
+            ${quizHtml}
+          </div>
+          <div class="page-foot"><span>EP.29 驗收小測驗</span><span>第 13 / 13 頁</span></div>
+        </section>
+      `);
+
+      book.innerHTML = pages.join("");
+      bindEvents();
+      restoreQuizRecord();
+      syncPage();
+    }
+
+    function restoreQuizRecord() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (typeof data.score === "number" && typeof data.total === "number") {
+          document.getElementById("scoreText").textContent = `上次得分：${data.score} / ${data.total}`;
+        }
+      } catch {}
+    }
+
+    function syncPage() {
+      document.querySelectorAll(".page").forEach((el, idx) => el.classList.toggle("active", expanded || idx === page));
+      document.getElementById("pageIndicator").textContent = expanded ? "全部展開" : `${page + 1} / 13`;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll("[data-say]").forEach(btn => btn.addEventListener("click", () => speak(btn.dataset.say, btn)));
+      document.querySelectorAll("[data-jump]").forEach(a => a.addEventListener("click", (e) => {
+        e.preventDefault();
+        expanded = false;
+        document.getElementById("book").classList.remove("expanded");
+        page = Number(a.dataset.jump);
+        syncPage();
+      }));
+      document.getElementById("gradeBtn").addEventListener("click", () => {
+        let correct = 0;
+        QUIZ.forEach(item => {
+          let ok = false;
+          if (item.type === "mcq") {
+            const checked = document.querySelector(`input[name="${item.id}"]:checked`);
+            ok = checked && checked.value === item.ans;
+          } else {
+            const inp = document.querySelector(`input[data-fill="${item.id}"]`);
+            ok = inp && inp.value.trim().toLowerCase() === item.ans.toLowerCase();
+          }
+          if (ok) correct++;
+          document.getElementById(`expl_${item.id}`).classList.add("show");
+        });
+        document.getElementById("scoreText").textContent = `得分：${correct} / ${QUIZ.length}`;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ score: correct, total: QUIZ.length, updatedAt: Date.now() })); } catch {}
+      });
+      document.getElementById("toggleExplBtn").addEventListener("click", () => {
+        document.querySelectorAll(".quiz-expl").forEach(el => el.classList.toggle("show"));
+      });
+      document.getElementById("resetQuizBtn").addEventListener("click", () => {
+        document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+        document.querySelectorAll('input[data-fill]').forEach(i => i.value = "");
+        document.querySelectorAll(".quiz-expl").forEach(el => el.classList.remove("show"));
+        document.getElementById("scoreText").textContent = "";
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      });
+    }
+
+    document.getElementById("modeFlipBtn").addEventListener("click", () => {
+      expanded = false;
+      document.getElementById("book").classList.remove("expanded");
+      document.getElementById("modeFlipBtn").classList.add("active");
+      document.getElementById("modeExpandBtn").classList.remove("active");
+      syncPage();
+    });
+    document.getElementById("modeExpandBtn").addEventListener("click", () => {
+      expanded = true;
+      document.getElementById("book").classList.add("expanded");
+      document.getElementById("modeExpandBtn").classList.add("active");
+      document.getElementById("modeFlipBtn").classList.remove("active");
+      syncPage();
+    });
+    document.querySelectorAll("[data-lang]").forEach(btn => btn.addEventListener("click", () => {
+      lang = btn.dataset.lang;
+      document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b === btn));
+    }));
+    document.querySelectorAll("[data-rate]").forEach(btn => btn.addEventListener("click", () => {
+      rate = Number(btn.dataset.rate);
+      document.querySelectorAll("[data-rate]").forEach(b => b.classList.toggle("active", b === btn));
+    }));
+    document.getElementById("prevBtn").addEventListener("click", () => { if (page > 0) { page--; syncPage(); } });
+    document.getElementById("nextBtn").addEventListener("click", () => { if (page < 12) { page++; syncPage(); } });
+    document.addEventListener("keydown", (e) => {
+      if (expanded) return;
+      if (e.key === "ArrowRight" && page < 12) { page++; syncPage(); }
+      if (e.key === "ArrowLeft" && page > 0) { page--; syncPage(); }
+    });
+
+    renderBook();
+  </script>
+</body>
+</html>

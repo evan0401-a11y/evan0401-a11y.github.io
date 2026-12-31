@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>學測核心單字跨集總測驗｜quiz-all.html</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --desk: #EAE5DC;
+      --paper: #FFFFFF;
+      --wine: #7A1C24;
+      --ink: #222222;
+      --muted: #5C5852;
+      --cream: #F4EFE6;
+      --line: #E0D8CC;
+      --ok: #1F6E43;
+      --bad: #9E1B24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--desk);
+      color: var(--ink);
+      font-family: "Noto Sans TC", sans-serif;
+      line-height: 1.65;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .btn {
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn.active, .btn-wine { background: var(--wine); border-color: var(--wine); color: #fff; }
+    .timer-pill {
+      padding: 5px 12px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      font-weight: 700;
+      color: var(--wine);
+      font-variant-numeric: tabular-nums;
+    }
+    .wrap { max-width: 920px; margin: 24px auto 64px; padding: 0 14px; }
+    .sheet {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 32px 36px;
+      margin-bottom: 20px;
+    }
+    .eyebrow { color: var(--wine); font-size: 0.82rem; letter-spacing: 0.14em; font-weight: 700; }
+    h1 {
+      margin: 6px 0 8px;
+      font-family: "Noto Serif TC", serif;
+      font-size: 2rem;
+      border-bottom: 2px solid var(--wine);
+      padding-bottom: 10px;
+    }
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .field label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 4px; }
+    .field select, .field input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 0.92rem;
+    }
+    .q-card {
+      border-top: 2px solid var(--wine);
+      padding: 16px 0;
+      margin-top: 18px;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .opts { display: grid; gap: 8px; margin-top: 10px; }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .opt.correct { border-color: var(--ok); background: #eef7f1; }
+    .opt.wrong { border-color: var(--bad); background: #fdf1f2; }
+    .expl {
+      display: none;
+      margin-top: 10px;
+      background: var(--cream);
+      border-left: 3px solid var(--wine);
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+    .expl.show { display: block; }
+    .report-card {
+      display: none;
+      border: 2px solid var(--wine);
+      background: var(--cream);
+      padding: 24px 28px;
+      margin-top: 22px;
+    }
+    .report-card.show { display: block; }
+    .report-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .stat-box { background: #fff; border: 1px solid var(--line); padding: 12px; text-align: center; }
+    .stat-val { font-size: 1.4rem; font-weight: 700; color: var(--wine); }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; }
+    @media (max-width: 680px) {
+      .sheet { padding: 20px 18px; }
+      .report-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .sheet { border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar no-print">
+    <div class="group">
+      <a class="btn" href="index.html">← 總目錄</a>
+      <button class="btn active" data-lang="en-US" type="button">US</button>
+      <button class="btn" data-lang="en-GB" type="button">GB</button>
+    </div>
+    <div class="group">
+      <span class="timer-pill" id="timerDisplay">00:00</span>
+      <button class="btn btn-wine" id="submitBtn" type="button">交卷批改</button>
+      <button class="btn" type="button" onclick="window.print()">列印／PDF</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="sheet">
+      <div class="eyebrow">CROSS-EPISODE MOCK · ROUND 3</div>
+      <h1>學測核心單字跨集總測驗</h1>
+      <p style="color:var(--muted);margin:0;">支援跨集抽題、計時與交卷截圖回報（本機紀錄自動儲存於瀏覽器）。</p>
+
+      <div class="config-grid no-print">
+        <div class="field">
+          <label for="studentName">考生姓名／座號（選填）</label>
+          <input id="studentName" type="text" placeholder="例：王小明 #12" />
+        </div>
+        <div class="field">
+          <label for="epStart">起始集數</label>
+          <select id="epStart"></select>
+        </div>
+        <div class="field">
+          <label for="epEnd">結束集數</label>
+          <select id="epEnd"></select>
+        </div>
+        <div class="field">
+          <label for="qCount">抽題數量</label>
+          <select id="qCount">
+            <option value="10">10 題</option>
+            <option value="20" selected>20 題</option>
+            <option value="30">30 題</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="timeLimit">計時模式</label>
+          <select id="timeLimit">
+            <option value="0">正計時（不限時）</option>
+            <option value="300">倒數 5 分鐘</option>
+            <option value="600" selected>倒數 10 分鐘</option>
+            <option value="900">倒數 15 分鐘</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="group no-print" style="margin-bottom:14px;">
+        <button class="btn btn-wine" id="drawBtn" type="button">重新抽題並開始計時</button>
+        <button class="btn" id="wrongOnlyBtn" type="button">僅複習錯題</button>
+        <span id="lastRecord" style="margin-left:8px;font-size:0.86rem;color:var(--muted);"></span>
+      </div>
+
+      <div id="quizContainer"></div>
+
+      <section class="report-card" id="reportCard">
+        <div class="eyebrow">SUBMISSION REPORT · SCREENSHOT READY</div>
+        <h2 style="font-family:'Noto Serif TC',serif;margin:4px 0 6px;color:var(--wine);">交卷成績單回報卡</h2>
+        <div id="reportMeta" style="font-size:0.92rem;color:var(--muted);"></div>
+        <div class="report-stats">
+          <div class="stat-box"><div class="stat-val" id="statScore">-</div><div style="font-size:0.82rem;">得分</div></div>
+          <div class="stat-box"><div class="stat-val" id="statAcc">-</div><div style="font-size:0.82rem;">正確率</div></div>
+          <div class="stat-box"><div class="stat-val" id="statTime">-</div><div style="font-size:0.82rem;">作答用時</div></div>
+          <div class="stat-box"><div class="stat-val" id="statRange">-</div><div style="font-size:0.82rem;">抽題範圍</div></div>
+        </div>
+        <div id="wrongSummary" style="font-size:0.88rem;margin-bottom:12px;"></div>
+        <div class="group no-print">
+          <button class="btn btn-wine" id="copyReportBtn" type="button">複製文字回報</button>
+          <button class="btn" type="button" onclick="window.print()">匯出成績單 PDF</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const BANK = [
+      { ep: 22, word: "credulous", q: "「輕信的讀者」應選用哪一形容詞？", opts: ["credible", "credulous", "cryptic"], ans: 1, expl: "credulous 指輕信的；credible 指可信的。" },
+      { ep: 22, word: "dearth", q: "「縱貫性研究相當缺乏」最自然的搭配是？", opts: ["dearth in", "dearth of", "dearth for"], ans: 1, expl: "固定搭配為 a dearth of。" },
+      { ep: 23, word: "dichotomy", q: "「在紙本與網頁間製造虛假二分法」最自然的搭配是？", opts: ["false dichotomy", "false deference", "false decorum"], ans: 0, expl: "dichotomy 指二分法、兩極對立。" },
+      { ep: 23, word: "deprecate", q: "「強烈反對、不贊成某政策」應選用哪一動詞？", opts: ["depreciate", "deprecate", "delineate"], ans: 1, expl: "deprecate 指反對或不贊成；depreciate 指貶值。" },
+      { ep: 24, word: "efficacious", q: "「能產生預期功效的方法」最適合選用哪一詞？", opts: ["efficacious", "emaciated", "docile"], ans: 0, expl: "efficacious 強調具預期功效。" },
+      { ep: 24, word: "elucidate", q: "「闡明抽象機制」的進階動詞為？", opts: ["elucidate", "emulate", "disparage"], ans: 0, expl: "elucidate 意為闡明、解釋清楚。" },
+      { ep: 25, word: "ephemeral", q: "「曇花一現、短暫的」應選用哪一形容詞？", opts: ["ephemeral", "erudite", "expedient"], ans: 0, expl: "ephemeral 指短暫、稍縱即逝的。" },
+      { ep: 25, word: "exonerate", q: "「證明某人清白、免除罪責」常見介系詞為？", opts: ["exonerate from", "exonerate to", "exonerate with"], ans: 0, expl: "exonerate from 表示免除罪責。" },
+      { ep: 26, word: "flout", q: "「公然違反規範」應選用哪一動詞？", opts: ["flaunt", "flout", "foment"], ans: 1, expl: "flout 指公然蔑視或違反；flaunt 指炫耀。" },
+      { ep: 26, word: "extraneous", q: "「與本題無關的細節」常見介系詞為？", opts: ["extraneous to", "extraneous for", "extraneous by"], ans: 0, expl: "extraneous to 表示與某事無關。" },
+      { ep: 27, word: "germane", q: "「與核心論點切題相關」最正確的介系詞搭配是？", opts: ["germane to", "germane for", "germane with"], ans: 0, expl: "固定搭配為 germane to。" },
+      { ep: 27, word: "heterogeneous", q: "「異質分班」最適合選用哪一形容詞？", opts: ["heterogeneous", "hermetic", "halcyon"], ans: 0, expl: "heterogeneous 指異質、多元組成的。" },
+      { ep: 28, word: "inimical", q: "「長期壓力不利於深層記憶提取」最正確的搭配是？", opts: ["inimical to", "inimical for", "inimical with"], ans: 0, expl: "固定搭配為 inimical to。" },
+      { ep: 28, word: "ingenuous", q: "「天真坦率的提問」應選用哪一形容詞？", opts: ["ingenious", "ingenuous", "imperious"], ans: 1, expl: "ingenuous 指天真、坦率；ingenious 指富有創意的。" },
+      { ep: 29, word: "integral", q: "「錯題紀錄是間隔複習不可或缺的一環」最正確的搭配是？", opts: ["integral to", "integral for", "integral with"], ans: 0, expl: "固定搭配為 integral to。" },
+      { ep: 29, word: "inured", q: "「對例行小考漸漸習慣、麻木」常見搭配為？", opts: ["inured to", "inured for", "inured by"], ans: 0, expl: "inured to 表示習慣或麻木於某事。" },
+      { ep: 30, word: "judicious", q: "「審慎明智的選擇」應選用哪一形容詞？", opts: ["judicial", "judicious", "jocose"], ans: 1, expl: "judicious 指明智審慎的；judicial 指司法的。" },
+      { ep: 30, word: "leery", q: "「對未經查證的說法保持警覺」常見介系詞為？", opts: ["leery of", "leery to", "leery for"], ans: 0, expl: "固定搭配為 leery of。" },
+      { ep: 31, word: "mitigate", q: "「減輕遺忘曲線的衝擊」最適合的動詞為？", opts: ["mitigate", "machinate", "morose"], ans: 0, expl: "mitigate 指減輕、緩和風險或影響。" },
+      { ep: 31, word: "meretricious", q: "「華而不實、俗豔誘人的」應選用哪一詞？", opts: ["meretricious", "munificent", "nascent"], ans: 0, expl: "meretricious 指華而不實。" },
+      { ep: 32, word: "ostensible", q: "「表面上的目標是速度」最貼切的形容詞是？", opts: ["ostensible", "ostentatious", "parsimonious"], ans: 0, expl: "ostensible 指表面上的；ostentatious 指炫耀鋪張的。" },
+      { ep: 32, word: "perspicacious", q: "「洞察力敏銳的讀者」應選用哪一詞？", opts: ["perspicacious", "perfidious", "partisan"], ans: 0, expl: "perspicacious 指洞察力敏銳。" },
+      { ep: 33, word: "plethora", q: "「過多的通知會切碎專注力」最適合選用哪一詞？", opts: ["plethora", "plenitude", "propriety"], ans: 0, expl: "plethora 常指過剩或超出負荷的數量。" },
+      { ep: 33, word: "preclude", q: "「及早校對能排除可避免的扣分」應選用哪一動詞？", opts: ["preclude", "profligate", "prosaic"], ans: 0, expl: "preclude 指排除或使不可能發生。" },
+      { ep: 34, word: "quixotic", q: "「單靠死背冷僻字詞」最適合用哪一詞形容？", opts: ["quixotic", "punctilious", "resilient"], ans: 0, expl: "quixotic 指不切實際、理想化卻脫離現實的。" },
+      { ep: 34, word: "restive", q: "「坐立難安、焦躁不安」應選用哪一詞？", opts: ["restful", "restive", "raucous"], ans: 1, expl: "restive 指焦躁難安；restful 指令人放鬆休息的。" },
+      { ep: 35, word: "salient", q: "「在開場摘要中凸顯最顯著的趨勢」最適合選用哪一詞？", opts: ["salient", "saturnine", "scurrilous"], ans: 0, expl: "salient 指顯著、最突出的。" },
+      { ep: 35, word: "salutary", q: "「具矯正作用的有益警惕」最貼切的形容詞為？", opts: ["salutary", "risible", "rococo"], ans: 0, expl: "salutary 指有益、具矯正作用的。" },
+      { ep: 36, word: "specious", q: "「圖表中似是而非的相關性」最適合選用哪一詞？", opts: ["specious", "spontaneous", "staid"], ans: 0, expl: "specious 指看似合理、實則謬誤的。" },
+      { ep: 36, word: "stipulate", q: "「評分規準明定字數上限」最適合的動詞為？", opts: ["stipulate", "satiate", "revile"], ans: 0, expl: "stipulate 指正式規定或明定條款。" },
+      { ep: 37, word: "tantamount", q: "「跳過錯題紀錄無異於盲猜」最正確的搭配是？", opts: ["tantamount to", "tantamount with", "tantamount for"], ans: 0, expl: "tantamount to 表示等同於、實質相當於。" },
+      { ep: 37, word: "tenuous", q: "「建立在薄弱相關性上的結論」應選哪一詞？", opts: ["tenuous", "tenacious", "succinct"], ans: 0, expl: "tenuous 指薄弱、站不住腳的。" },
+      { ep: 38, word: "urbane", q: "「優雅老練、具教養的」應選用哪一詞？", opts: ["urban", "urbane", "turbid"], ans: 1, expl: "urbane 指優雅老練、有教養；urban 僅指都市的。" },
+      { ep: 38, word: "vacillate", q: "「在兩個選項間搖擺不定」常見介系詞為？", opts: ["vacillate between", "vacillate for", "vacillate of"], ans: 0, expl: "vacillate 常接 between A and B。" },
+      { ep: 39, word: "waive", q: "「免除逾期費」應選用哪一動詞？", opts: ["wave", "waive", "wallow"], ans: 1, expl: "waive 指放棄權利或免除要求。" },
+      { ep: 39, word: "vindicate", q: "「後續數據證實了早期預警的正確性」最適合的動詞為？", opts: ["vindicate", "vitiate", "vilify"], ans: 0, expl: "vindicate 指證明清白或正確。" },
+      { ep: 40, word: "whet", q: "「激發好奇心」最正確的動詞搭配是？", opts: ["wet curiosity", "whet curiosity", "wizen curiosity"], ans: 1, expl: "whet 指磨利或激發興趣；wet 為弄濕。" },
+      { ep: 40, word: "aberrant", q: "「偏離常態的異常分數」最適合選用哪一詞？", opts: ["aberrant", "abstemious", "winsome"], ans: 0, expl: "aberrant 指異常的、偏離常態的。" }
+    ];
+
+    const STORAGE_KEY = "gsat_vocab_quiz_all_v1";
+    let currentSet = [];
+    let wrongBank = [];
+    let lang = "en-US";
+    let timerId = null;
+    let elapsedSec = 0;
+    let remainingSec = 0;
+    let isCountdown = false;
+    let submitted = false;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      window.speechSynthesis.speak(u);
+    }
+
+    function fmtTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      const limit = Number(document.getElementById("timeLimit").value);
+      isCountdown = limit > 0;
+      elapsedSec = 0;
+      remainingSec = limit;
+      submitted = false;
+      document.getElementById("timerDisplay").textContent = fmtTime(isCountdown ? remainingSec : 0);
+      timerId = setInterval(() => {
+        if (submitted) return;
+        elapsedSec++;
+        if (isCountdown) {
+          remainingSec = Math.max(0, remainingSec - 1);
+          document.getElementById("timerDisplay").textContent = fmtTime(remainingSec);
+          if (remainingSec === 0) {
+            clearInterval(timerId);
+            submitQuiz(true);
+          }
+        } else {
+          document.getElementById("timerDisplay").textContent = fmtTime(elapsedSec);
+        }
+      }, 1000);
+    }
+
+    function populateEpisodeSelects() {
+      const s = document.getElementById("epStart");
+      const e = document.getElementById("epEnd");
+      for (let ep = 22; ep <= 40; ep++) {
+        s.insertAdjacentHTML("beforeend", `<option value="${ep}">EP.${ep}</option>`);
+        e.insertAdjacentHTML("beforeend", `<option value="${ep}" ${ep === 40 ? "selected" : ""}>EP.${ep}</option>`);
+      }
+    }
+
+    function drawQuestions(sourcePool = null) {
+      const epStart = Number(document.getElementById("epStart").value);
+      const epEnd = Number(document.getElementById("epEnd").value);
+      const low = Math.min(epStart, epEnd);
+      const high = Math.max(epStart, epEnd);
+      const pool = sourcePool || BANK.filter(item => item.ep >= low && item.ep <= high);
+      const count = Math.min(Number(document.getElementById("qCount").value), pool.length || 1);
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      currentSet = shuffled.slice(0, count);
+      document.getElementById("reportCard").classList.remove("show");
+      renderQuiz();
+      startTimer();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      if (!currentSet.length) {
+        container.innerHTML = `<p style="color:var(--muted);">所選區間尚無題目，請調整集數範圍。</p>`;
+        return;
+      }
+      container.innerHTML = currentSet.map((item, idx) => {
+        const opts = item.opts.map((opt, oIdx) => `
+          <label class="opt" id="opt_${idx}_${oIdx}">
+            <input type="radio" name="q_${idx}" value="${oIdx}" />
+            <span>${String.fromCharCode(65 + oIdx)}. ${opt}</span>
+          </label>
+        `).join("");
+        return `
+          <article class="q-card">
+            <div class="q-meta">
+              <span><strong>第 ${idx + 1} 題</strong> · EP.${item.ep}</span>
+              <button class="btn" type="button" data-say="${item.word}">🔊 聽目標字</button>
+            </div>
+            <div><strong>${item.q}</strong></div>
+            <div class="opts">${opts}</div>
+            <div class="expl" id="expl_${idx}">${item.expl}</div>
+          </article>
+        `;
+      }).join("");
+      container.querySelectorAll("[data-say]").forEach(btn => btn.addEventListener("click", () => speak(btn.dataset.say)));
+    }
+
+    function submitQuiz(auto = false) {
+      if (!currentSet.length) return;
+      submitted = true;
+      clearInterval(timerId);
+      let correct = 0;
+      const wrongs = [];
+      currentSet.forEach((item, idx) => {
+        const checked = document.querySelector(`input[name="q_${idx}"]:checked`);
+        const picked = checked ? Number(checked.value) : -1;
+        item.opts.forEach((_, oIdx) => {
+          const el = document.getElementById(`opt_${idx}_${oIdx}`);
+          el.classList.remove("correct", "wrong");
+          if (oIdx === item.ans) el.classList.add("correct");
+          else if (oIdx === picked) el.classList.add("wrong");
+        });
+        if (picked === item.ans) correct++;
+        else wrongs.push(item);
+        document.getElementById(`expl_${idx}`).classList.add("show");
+      });
+
+      wrongBank = wrongs;
+      const total = currentSet.length;
+      const acc = Math.round((correct / total) * 100);
+      const name = document.getElementById("studentName").value.trim() || "未填寫";
+      const epStart = Number(document.getElementById("epStart").value);
+      const epEnd = Number(document.getElementById("epEnd").value);
+      const rangeText = `EP.${Math.min(epStart, epEnd)}–EP.${Math.max(epStart, epEnd)}`;
+
+      document.getElementById("reportMeta").textContent = `考生：${name}｜交卷時間：${new Date().toLocaleString("zh-Hant")}${auto ? "（逾時自動交卷）" : ""}`;
+      document.getElementById("statScore").textContent = `${correct} / ${total}`;
+      document.getElementById("statAcc").textContent = `${acc}%`;
+      document.getElementById("statTime").textContent = fmtTime(elapsedSec);
+      document.getElementById("statRange").textContent = rangeText;
+      document.getElementById("wrongSummary").innerHTML = wrongs.length
+        ? `<strong>需加強字彙：</strong>${wrongs.map(w => `EP.${w.ep} ${w.word}`).join("、")}`
+        : `<strong>全數答對！</strong>無錯題需複習。`;
+      document.getElementById("reportCard").classList.add("show");
+
+      const record = { name, score: correct, total, acc, elapsedSec, rangeText, updatedAt: Date.now() };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(record)); } catch {}
+      document.getElementById("lastRecord").textContent = `上次紀錄：${correct}/${total}（${acc}%）`;
+      showToast(auto ? "時間到，已自動交卷。" : "交卷完成，可截圖回報。");
+    }
+
+    document.getElementById("drawBtn").addEventListener("click", () => drawQuestions());
+    document.getElementById("wrongOnlyBtn").addEventListener("click", () => {
+      if (!wrongBank.length) {
+        showToast("目前沒有錯題紀錄，先完成一次測驗吧。");
+        return;
+      }
+      drawQuestions(wrongBank);
+    });
+    document.getElementById("submitBtn").addEventListener("click", () => submitQuiz(false));
+    document.getElementById("copyReportBtn").addEventListener("click", async () => {
+      const text = [
+        document.getElementById("reportMeta").textContent,
+        `得分：${document.getElementById("statScore").textContent}`,
+        `正確率：${document.getElementById("statAcc").textContent}`,
+        `用時：${document.getElementById("statTime").textContent}`,
+        `範圍：${document.getElementById("statRange").textContent}`,
+        document.getElementById("wrongSummary").textContent
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("已複製交卷回報文字。");
+      } catch {
+        showToast("複製失敗，請直接截圖回報。");
+      }
+    });
+    document.querySelectorAll("[data-lang]").forEach(btn => btn.addEventListener("click", () => {
+      lang = btn.dataset.lang;
+      document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b === btn));
+    }));
+
+    populateEpisodeSelects();
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const r = JSON.parse(raw);
+        document.getElementById("lastRecord").textContent = `上次紀錄：${r.score}/${r.total}（${r.acc}%）`;
+      }
+    } catch {}
+    drawQuestions();
+  </script>
+</body>
+</html>

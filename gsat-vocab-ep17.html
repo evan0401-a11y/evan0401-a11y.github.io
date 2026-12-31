@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>學測最重要 22 字 EP.17（第 353–374 字）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --desk: #EAE5DC;
+      --paper: #FFFFFF;
+      --wine: #7A1C24;
+      --ink: #222222;
+      --muted: #5C5852;
+      --cream: #F4EFE6;
+      --line: #E0D8CC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--desk);
+      color: var(--ink);
+      font-family: "Noto Sans TC", sans-serif;
+      line-height: 1.6;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .btn {
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn.active, .btn-wine { background: var(--wine); border-color: var(--wine); color: #fff; }
+    .stage { max-width: 920px; margin: 24px auto 56px; padding: 0 14px; }
+    .page {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 36px 40px;
+      min-height: 1080px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .book.expanded .page, .page.active { display: flex; }
+    .book.expanded .page { margin-bottom: 20px; }
+    .eyebrow { color: var(--wine); font-size: 0.82rem; letter-spacing: 0.14em; font-weight: 700; }
+    h1 {
+      margin: 8px 0 6px;
+      font-family: "Noto Serif TC", serif;
+      font-size: 2.1rem;
+      border-bottom: 2px solid var(--wine);
+      padding-bottom: 10px;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 20px;
+      margin: 22px 0;
+    }
+    .toc-item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--line);
+      padding: 6px 2px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.94rem;
+    }
+    .toc-item:hover { color: var(--wine); }
+    .word-card {
+      border-top: 2px solid var(--wine);
+      padding-top: 16px;
+      margin-bottom: 22px;
+    }
+    .word-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .word-title { font-family: "Noto Serif TC", serif; font-size: 1.55rem; font-weight: 700; }
+    .word-num { color: var(--wine); font-weight: 700; margin-right: 6px; }
+    .ipa { color: var(--muted); font-size: 0.95rem; margin-left: 8px; }
+    .speak-btn {
+      padding: 4px 9px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--wine);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .speak-btn.playing { background: var(--wine); color: #fff; animation: pulse 0.9s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+    .example { margin: 8px 0; font-size: 0.98rem; }
+    .example-zh { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
+    .points { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.89rem; }
+    .point-box { border: 1px solid var(--line); padding: 9px 12px; }
+    .contrast {
+      margin-top: 10px;
+      background: var(--cream);
+      border-left: 3px solid var(--wine);
+      padding: 8px 12px;
+      font-size: 0.88rem;
+    }
+    .page-foot {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .quiz-item { border-bottom: 1px solid var(--line); padding: 12px 0; }
+    .quiz-expl { display: none; margin-top: 6px; background: var(--cream); padding: 8px 12px; font-size: 0.88rem; }
+    .quiz-expl.show { display: block; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .stage { margin: 0; max-width: none; padding: 0; }
+      .page { display: flex !important; border: none; min-height: auto; break-after: page; padding: 18px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar no-print">
+    <div class="toolbar-group">
+      <a class="btn" href="index.html">← 總目錄</a>
+      <button class="btn active" id="modeFlipBtn" type="button">翻頁模式</button>
+      <button class="btn" id="modeExpandBtn" type="button">全部展開／列印預覽</button>
+    </div>
+    <div class="toolbar-group">
+      <button class="btn active" data-lang="en-US" type="button">美式 US</button>
+      <button class="btn" data-lang="en-GB" type="button">英式 GB</button>
+      <button class="btn active" data-rate="1.0" type="button">1.0x</button>
+      <button class="btn" data-rate="0.75" type="button">0.75x</button>
+      <button class="btn" id="prevBtn" type="button">上一頁</button>
+      <span id="pageIndicator" style="font-size:0.86rem;min-width:68px;text-align:center;">1 / 13</span>
+      <button class="btn" id="nextBtn" type="button">下一頁</button>
+      <button class="btn btn-wine" type="button" onclick="window.print()">列印／PDF</button>
+    </div>
+  </header>
+
+  <main class="stage"><div class="book" id="book"></div></main>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const WORDS = [
+      { n: 353, w: "quandary", ipa: "/ˈkwɒndəri/", zh: "n. 進退兩難、困惑", ex: "Students faced a quandary over pacing.", exZh: "學生在答題節奏上陷入兩難。", p1: "常搭配 in a quandary。", p2: "近義詞為 dilemma / predicament。", bad: "quandary to", good: "in a quandary" },
+      { n: 354, w: "quiescent", ipa: "/kwiˈesnt/", zh: "adj. 靜止的、潛伏未發的", ex: "The volcano remained quiescent for decades.", exZh: "這座火山沉寂了數十年。", p1: "名詞為 quiescence。", p2: "常用於地質、病毒或市場休眠期。", bad: "quiescentlyly", good: "quiescent phase" },
+      { n: 355, w: "quintessence", ipa: "/kwɪnˈtesns/", zh: "n. 精華、典範", ex: "This guide distills the quintessence of review.", exZh: "這份指南濃縮了複習的精華。", p1: "形容詞為 quintessential。", p2: "常接 of。", bad: "quintessence to", good: "quintessence of" },
+      { n: 356, w: "ratiocinate", ipa: "/ˌrætiˈɒsɪneɪt/", zh: "v. 邏輯推理、推演", ex: "Philosophers ratiocinate from explicit axioms.", exZh: "哲學家從明確公理進行邏輯推演。", p1: "名詞為 ratiocination。", p2: "偏學術與哲學語體。", bad: "ratiocinate of", good: "logical reasoning" },
+      { n: 357, w: "recalcitrant", ipa: "/rɪˈkælsɪtrənt/", zh: "adj. 頑抗的、不服從的", ex: "Recalcitrant bugs delayed the release.", exZh: "頑固難解的程式錯誤延後了發布。", p1: "名詞為 recalcitrance。", p2: "可指態度抗拒，亦可比喻難解問題。", bad: "recalcitrantlyly", good: "recalcitrant habits" },
+      { n: 358, w: "recapitulate", ipa: "/ˌriːkəˈpɪtʃuleɪt/", zh: "v. 扼要重述、摘要", ex: "The conclusion recapitulates core findings.", exZh: "結論扼要重述了核心發現。", p1: "名詞為 recapitulation（常簡稱 recap）。", p2: "寫作替換 summarize 的正式詞。", bad: "recapitulate of", good: "recapitulate points" },
+      { n: 359, w: "reciprocity", ipa: "/ˌresɪˈprɒsəti/", zh: "n. 互惠、相互性", ex: "Trust relies on long-term reciprocity.", exZh: "信任仰賴長期的互惠關係。", p1: "形容詞為 reciprocal。", p2: "常見於外交、合作與社群規範。", bad: "reciprocityly", good: "mutual reciprocity" },
+      { n: 360, w: "recluse", ipa: "/ˈrekluːs/", zh: "n. 隱士、深居簡出者", ex: "The author lived as a recluse after retirement.", exZh: "該作家退休後過著深居簡出的生活。", p1: "形容詞為 reclusive。", p2: "多用於傳記或文學人物描寫。", bad: "reclusenessly", good: "reclusive writer" },
+      { n: 361, w: "recondite", ipa: "/ˈrekəndaɪt/", zh: "adj. 深奧難懂的、冷僻的", ex: "Avoid recondite jargon in general essays.", exZh: "一般議論文中避免使用冷僻艱澀的行話。", p1: "指少為人知或高度專門的知識。", p2: "反義詞為 accessible / lucid。", bad: "reconditelyly", good: "recondite lore" },
+      { n: 362, w: "recrudescence", ipa: "/ˌriːkruːˈdesns/", zh: "n. 復發、死灰復燃", ex: "Public debate saw a recrudescence in autumn.", exZh: "公開辯論在秋季再度升溫復燃。", p1: "多用於疾病、衝突或舊議題重現。", p2: "動詞為 recrudesce。", bad: "recrudescence to", good: "recrudescence of" },
+      { n: 363, w: "rectify", ipa: "/ˈrektɪfaɪ/", zh: "v. 矯正、修正", ex: "Rectify broken links before publishing.", exZh: "發布前先修正失效的連結。", p1: "名詞為 rectification。", p2: "常搭配 errors / flaws / imbalances。", bad: "rectify of", good: "rectify mistakes" },
+      { n: 364, w: "redolent", ipa: "/ˈredələnt/", zh: "adj. 充滿……氣息的、令人聯想起的", ex: "The notebook is redolent of exam season.", exZh: "這本筆記充滿了考季的氛圍。", p1: "固定搭配 redolent of。", p2: "可指氣味、時代風格或情感氛圍。", bad: "redolent with", good: "redolent of" },
+      { n: 365, w: "refractory", ipa: "/rɪˈfræktəri/", zh: "adj. 難治的、倔強難馴的", ex: "Refractory errors require targeted drills.", exZh: "屢改不掉的錯題需要針對性演練。", p1: "醫學與工程常見，指對常規處理無效。", p2: "近義詞為 stubborn / intractable。", bad: "refractoryly", good: "refractory cases" },
+      { n: 366, w: "refulgent", ipa: "/rɪˈfʌldʒənt/", zh: "adj. 光彩奪目的、燦爛的", ex: "Morning light turned the desk refulgent.", exZh: "晨光讓書桌顯得光彩奪目。", p1: "文學修辭詞彙，少見於口語。", p2: "名詞為 refulgence。", bad: "refulgentlyly", good: "refulgent glow" },
+      { n: 367, w: "relegate", ipa: "/ˈrelɪɡeɪt/", zh: "v. 降級、貶至次要位置", ex: "Do not relegate review to the final week.", exZh: "不要把複習貶抑到最後一週才做。", p1: "固定搭配 relegate A to B。", p2: "名詞為 relegation。", bad: "relegate in", good: "relegate to margins" },
+      { n: 368, w: "remonstrate", ipa: "/rɪˈmɒnstreɪt/", zh: "v. 抗議、提出規勸", ex: "Faculty remonstrated against abrupt cutoffs.", exZh: "教師群對突如其來的截止門檻提出抗議。", p1: "常接 with / against / over。", p2: "名詞為 remonstrance。", bad: "remonstrate to", good: "remonstrate with" },
+      { n: 369, w: "reprehensible", ipa: "/ˌreprɪˈhensəbl/", zh: "adj. 應受譴責的、可恥的", ex: "Fabricating citations is reprehensible.", exZh: "捏造引文是應受譴責的行為。", p1: "副詞為 reprehensibly。", p2: "常搭配 conduct / act / behavior。", bad: "reprehensiblyly", good: "reprehensible act" },
+      { n: 370, w: "reprobate", ipa: "/ˈreprəbeɪt/", zh: "n./adj. 墮落者、道德敗壞的", ex: "The satire mocked every pompous reprobate.", exZh: "這部諷刺作品嘲弄了每個自負的敗類。", p1: "多見於文學或歷史評論。", p2: "名詞為 reprobation。", bad: "reprobately", good: "moral reprobate" },
+      { n: 371, w: "repudiate", ipa: "/rɪˈpjuːdieɪt/", zh: "v. 拒絕承認、斷然否認", ex: "The board repudiated unauthorized claims.", exZh: "董事會斷然否認未經授權的說法。", p1: "名詞為 repudiation。", p2: "較 reject 更具公開劃清界線的力度。", bad: "repudiate of", good: "repudiate claims" },
+      { n: 372, w: "rescind", ipa: "/rɪˈsɪnd/", zh: "v. 廢除、撤銷（法規／決議）", ex: "Officials rescinded the outdated directive.", exZh: "官員撤銷了過時的指令。", p1: "名詞為 rescission。", p2: "常搭配 order / policy / contract。", bad: "rescind of", good: "rescind a rule" },
+      { n: 373, w: "respite", ipa: "/ˈrespɪt/", zh: "n. 暫緩、喘息空間", ex: "Short breaks offer respite from fatigue.", exZh: "短暫休息能提供疲勞中的喘息空間。", p1: "常接 from。", p2: "可用於考程、經濟或天候暫歇。", bad: "respite to", good: "brief respite from" },
+      { n: 374, w: "reticent", ipa: "/ˈretɪsnt/", zh: "adj. 沉默寡言的、保留的", ex: "Learners can be reticent about weak areas.", exZh: "學習者對弱項常抱持保留、不願多談。", p1: "常接 about / on / to V。", p2: "名詞為 reticence。", bad: "reticent of", good: "reticent about" }
+    ];
+
+    const QUIZ = [
+      { id: "q1", type: "mcq", q: "1. 「陷入進退兩難的處境」最自然的搭配是？", opts: ["A. in a quandary", "B. on a quandary", "C. for a quandary"], ans: "A", expl: "固定搭配為 in a quandary。" },
+      { id: "q2", type: "mcq", q: "2. 「把複習降級到最後一週」應選用哪一結構？", opts: ["A. relegate A to B", "B. relegate A in B", "C. relegate A for B"], ans: "A", expl: "relegate A to B 表示將 A 貶至次要位置。" },
+      { id: "q3", type: "mcq", q: "3. 「撤銷過時指令」最適合的動詞為？", opts: ["A. rescind", "B. recapitulate", "C. rectify"], ans: "A", expl: "rescind 指正式廢除或撤銷法規、決議。" },
+      { id: "q4", type: "mcq", q: "4. 「充滿某種氣息或氛圍」常見介系詞為？", opts: ["A. redolent of", "B. redolent with", "C. redolent to"], ans: "A", expl: "固定搭配為 redolent of。" },
+      { id: "q5", type: "mcq", q: "5. 「對弱項不願多談」常見介系詞為？", opts: ["A. reticent about", "B. reticent of", "C. reticent by"], ans: "A", expl: "reticent about / on 表示保留、沉默不願多談。" },
+      { id: "q6", type: "fill", q: "6. 填空：The conclusion _______ (recapitulate) core findings.", ans: "recapitulates", expl: "recapitulate 指扼要重述。" },
+      { id: "q7", type: "fill", q: "7. 填空：Trust relies on long-term _______ (reciprocity).", ans: "reciprocity", expl: "reciprocity 指互惠、相互性。" },
+      { id: "q8", type: "fill", q: "8. 填空：Short breaks offer _______ (respite) from fatigue.", ans: "respite", expl: "respite 指暫緩、喘息空間。" }
+    ];
+
+    const STORAGE_KEY = "gsat_vocab_ep17_quiz_v1";
+    let lang = "en-US", rate = 1.0, page = 0, expanded = false;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function speak(text, btn) {
+      if (!("speechSynthesis" in window)) {
+        showToast("此瀏覽器不支援語音朗讀，請參考 IPA 音標。");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      document.querySelectorAll(".speak-btn.playing").forEach(b => b.classList.remove("playing"));
+      const u = new SpeechSynthesisUtterance(text.trim());
+      u.lang = lang;
+      u.rate = rate;
+      if (btn) btn.classList.add("playing");
+      u.onend = u.onerror = () => btn && btn.classList.remove("playing");
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderBook() {
+      const book = document.getElementById("book");
+      const pages = [];
+
+      const tocLinks = WORDS.map((w, i) => {
+        const targetPage = Math.floor(i / 2) + 1;
+        return `<a class="toc-item" href="#p${targetPage}" data-jump="${targetPage}"><span><strong>${w.n}. ${w.w.trim()}</strong></span><span>${w.zh}</span></a>`;
+      }).join("");
+
+      pages.push(`
+        <section class="page active" id="p0">
+          <div>
+            <div class="eyebrow">ISSUE 17 · ROUND 2 · WORDS 353–374</div>
+            <h1>學測最重要 22 字 EP.17</h1>
+            <p style="color:var(--muted);margin:0;">第二輪進階高頻地雷字｜極簡紙本雜誌美學 × IPA × 美英發音</p>
+            <div class="toc-grid">${tocLinks}</div>
+          </div>
+          <div class="page-foot"><span>EVAN 英文｜學測核心地雷字</span><span>第 1 / 13 頁</span></div>
+        </section>
+      `);
+
+      for (let i = 0; i < WORDS.length; i += 2) {
+        const pNo = i / 2 + 1;
+        const pair = WORDS.slice(i, i + 2).map(w => `
+          <article class="word-card">
+            <div class="word-head">
+              <div>
+                <span class="word-num">${w.n}.</span>
+                <span class="word-title">${w.w.trim()}</span>
+                <span class="ipa">${w.ipa}</span>
+                <strong style="margin-left:10px;color:var(--wine);">${w.zh}</strong>
+              </div>
+              <button class="speak-btn" type="button" data-say="${w.w.trim()}">🔊 朗讀</button>
+            </div>
+            <div class="example">${w.ex}</div>
+            <div class="example-zh">${w.exZh}</div>
+            <div class="points">
+              <div class="point-box"><strong>考點一：</strong>${w.p1}</div>
+              <div class="point-box"><strong>考點二：</strong>${w.p2}</div>
+            </div>
+            <div class="contrast">❌ 誤寫：${w.bad} ｜ ✅ 正寫：<strong>${w.good}</strong></div>
+          </article>
+        `).join("");
+        pages.push(`
+          <section class="page" id="p${pNo}">
+            <div>${pair}</div>
+            <div class="page-foot"><span>EP.17 · 第 ${WORDS[i].n}–${WORDS[i + 1].n} 字</span><span>第 ${pNo + 1} / 13 頁</span></div>
+          </section>
+        `);
+      }
+
+      const quizHtml = QUIZ.map(item => {
+        if (item.type === "mcq") {
+          const radios = item.opts.map(opt => {
+            const val = opt.slice(0, 1);
+            return `<label style="margin-right:14px;cursor:pointer;"><input type="radio" name="${item.id}" value="${val}" /> ${opt}</label>`;
+          }).join("");
+          return `<div class="quiz-item"><div><strong>${item.q}</strong></div><div style="margin-top:6px;">${radios}</div><div class="quiz-expl" id="expl_${item.id}">${item.expl}</div></div>`;
+        }
+        return `<div class="quiz-item"><div><strong>${item.q}</strong></div><div style="margin-top:6px;"><input type="text" data-fill="${item.id}" placeholder="輸入答案" style="padding:5px 8px;border:1px solid var(--line);" /></div><div class="quiz-expl" id="expl_${item.id}">${item.expl}</div></div>`;
+      }).join("");
+
+      pages.push(`
+        <section class="page" id="p12">
+          <div>
+            <div class="eyebrow">SELF-CHECK · PAGE 13</div>
+            <h2 style="font-family:'Noto Serif TC',serif;margin:6px 0 12px;color:var(--wine);">驗收小測驗｜地雷排查</h2>
+            <div class="toolbar-group no-print" style="margin-bottom:12px;">
+              <button class="btn btn-wine" id="gradeBtn" type="button">送出批改</button>
+              <button class="btn" id="toggleExplBtn" type="button">顯示／隱藏解析</button>
+              <button class="btn" id="resetQuizBtn" type="button">重置作答</button>
+              <span id="scoreText" style="margin-left:8px;font-weight:700;color:var(--wine);"></span>
+            </div>
+            ${quizHtml}
+          </div>
+          <div class="page-foot"><span>EP.17 驗收小測驗</span><span>第 13 / 13 頁</span></div>
+        </section>
+      `);
+
+      book.innerHTML = pages.join("");
+      bindEvents();
+      restoreQuizRecord();
+      syncPage();
+    }
+
+    function restoreQuizRecord() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (typeof data.score === "number" && typeof data.total === "number") {
+          document.getElementById("scoreText").textContent = `上次得分：${data.score} / ${data.total}`;
+        }
+      } catch {}
+    }
+
+    function syncPage() {
+      document.querySelectorAll(".page").forEach((el, idx) => el.classList.toggle("active", expanded || idx === page));
+      document.getElementById("pageIndicator").textContent = expanded ? "全部展開" : `${page + 1} / 13`;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll("[data-say]").forEach(btn => btn.addEventListener("click", () => speak(btn.dataset.say, btn)));
+      document.querySelectorAll("[data-jump]").forEach(a => a.addEventListener("click", (e) => {
+        e.preventDefault();
+        expanded = false;
+        document.getElementById("book").classList.remove("expanded");
+        page = Number(a.dataset.jump);
+        syncPage();
+      }));
+      document.getElementById("gradeBtn").addEventListener("click", () => {
+        let correct = 0;
+        QUIZ.forEach(item => {
+          let ok = false;
+          if (item.type === "mcq") {
+            const checked = document.querySelector(`input[name="${item.id}"]:checked`);
+            ok = checked && checked.value === item.ans;
+          } else {
+            const inp = document.querySelector(`input[data-fill="${item.id}"]`);
+            ok = inp && inp.value.trim().toLowerCase() === item.ans.toLowerCase();
+          }
+          if (ok) correct++;
+          document.getElementById(`expl_${item.id}`).classList.add("show");
+        });
+        document.getElementById("scoreText").textContent = `得分：${correct} / ${QUIZ.length}`;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ score: correct, total: QUIZ.length, updatedAt: Date.now() })); } catch {}
+      });
+      document.getElementById("toggleExplBtn").addEventListener("click", () => {
+        document.querySelectorAll(".quiz-expl").forEach(el => el.classList.toggle("show"));
+      });
+      document.getElementById("resetQuizBtn").addEventListener("click", () => {
+        document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+        document.querySelectorAll('input[data-fill]').forEach(i => i.value = "");
+        document.querySelectorAll(".quiz-expl").forEach(el => el.classList.remove("show"));
+        document.getElementById("scoreText").textContent = "";
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      });
+    }
+
+    document.getElementById("modeFlipBtn").addEventListener("click", () => {
+      expanded = false;
+      document.getElementById("book").classList.remove("expanded");
+      document.getElementById("modeFlipBtn").classList.add("active");
+      document.getElementById("modeExpandBtn").classList.remove("active");
+      syncPage();
+    });
+    document.getElementById("modeExpandBtn").addEventListener("click", () => {
+      expanded = true;
+      document.getElementById("book").classList.add("expanded");
+      document.getElementById("modeExpandBtn").classList.add("active");
+      document.getElementById("modeFlipBtn").classList.remove("active");
+      syncPage();
+    });
+    document.querySelectorAll("[data-lang]").forEach(btn => btn.addEventListener("click", () => {
+      lang = btn.dataset.lang;
+      document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b === btn));
+    }));
+    document.querySelectorAll("[data-rate]").forEach(btn => btn.addEventListener("click", () => {
+      rate = Number(btn.dataset.rate);
+      document.querySelectorAll("[data-rate]").forEach(b => b.classList.toggle("active", b === btn));
+    }));
+    document.getElementById("prevBtn").addEventListener("click", () => { if (page > 0) { page--; syncPage(); } });
+    document.getElementById("nextBtn").addEventListener("click", () => { if (page < 12) { page++; syncPage(); } });
+    document.addEventListener("keydown", (e) => {
+      if (expanded) return;
+      if (e.key === "ArrowRight" && page < 12) { page++; syncPage(); }
+      if (e.key === "ArrowLeft" && page > 0) { page--; syncPage(); }
+    });
+
+    renderBook();
+  </script>
+</body>
+</html>
