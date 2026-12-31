@@ -250,10 +250,41 @@
     }
 
     function speak(text, btn) {
-      if (!("speechSynthesis" in window)) {
-        showToast("此瀏覽器不支援語音朗讀，請參考 IPA 音標。");
+      const synth = window.speechSynthesis;
+      if (!synth || typeof SpeechSynthesisUtterance === "undefined") {
+        showToast("目前瀏覽器無法使用語音朗讀，請確認 Chrome 已啟用語音服務。");
         return;
       }
+
+      // 先停止上一個單字，避免語音佇列卡住。
+      synth.cancel();
+      document.querySelectorAll(".speak-btn.playing").forEach(b => b.classList.remove("playing"));
+
+      const utterance = new SpeechSynthesisUtterance(String(text || "").trim());
+      utterance.lang = lang || "en-US";
+      utterance.rate = rate || 1.0;
+
+      // Chrome 的語音清單可能延遲載入；有可用英文語音時優先指定。
+      const voices = synth.getVoices();
+      const wantedLang = utterance.lang.toLowerCase();
+      const voice = voices.find(v => v.lang.toLowerCase() === wantedLang)
+        || voices.find(v => v.lang.toLowerCase().startsWith("en-"));
+      if (voice) utterance.voice = voice;
+
+      if (btn) btn.classList.add("playing");
+      utterance.onend = () => {
+        if (btn) btn.classList.remove("playing");
+      };
+      utterance.onerror = (event) => {
+        if (btn) btn.classList.remove("playing");
+        showToast("語音播放失敗：" + (event.error || "請檢查 Chrome／系統語音設定"));
+        console.error("Speech synthesis error:", event);
+      };
+
+      // 某些 Chrome 狀態下需要 resume 才會繼續播放。
+      synth.resume();
+      synth.speak(utterance);
+    }
       window.speechSynthesis.cancel();
       document.querySelectorAll(".speak-btn.playing").forEach(b => b.classList.remove("playing"));
       const u = new SpeechSynthesisUtterance(text);
